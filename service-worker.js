@@ -9,7 +9,7 @@
    onboarding e lembretes vivem no localStorage do aparelho. */
 'use strict';
 
-var VERSION = 'binah-pwa-v9';
+var VERSION = 'binah-pwa-v10';
 var STATIC_CACHE = VERSION + '-static';
 var PAGES_CACHE = VERSION + '-pages';
 var FONTS_CACHE = VERSION + '-fonts';
@@ -28,10 +28,7 @@ var PRECACHE = [
   './assets/binah-app.css',
   './assets/binah-app.js',
   './assets/binah-progress.js',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png',
-  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon.svg',
   './style/style.css',
   './script/script.js',
   './roots/trilhas/trilhas.html',
@@ -61,12 +58,23 @@ var PRECACHE = [
   './roots/trilhas/roots/05.trilha/script/hebraico.js'
 ];
 
+/* Ícones PNG: entram se existirem no servidor, mas um 404 neles nunca
+   pode derrubar a instalação inteira (o addAll é atômico). */
+var PRECACHE_OPTIONAL = [
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
+  './assets/icons/apple-touch-icon.png'
+];
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(STATIC_CACHE).then(function (cache) {
-      /* addAll é atômico: se um arquivo falhar, a instalação falha inteira
-         e a versão anterior continua servindo. */
-      return cache.addAll(PRECACHE);
+      return cache.addAll(PRECACHE).then(function () {
+        return Promise.all(PRECACHE_OPTIONAL.map(function (url) {
+          return cache.add(url).catch(function () { return undefined; });
+        }));
+      });
     })
     /* Sem skipWaiting automático: a página avisa que há versão nova e
        só troca quando a pessoa aceita (mensagem SKIP_WAITING). */

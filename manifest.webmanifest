@@ -4,10 +4,16 @@
         "education",
         "books"
     ],
-    "description": "Aprenda Juda\u00edsmo de forma estruturada atrav\u00e9s de trilhas, biblioteca e uma jornada de aprendizado clara. Progresso salvo neste aparelho, sem conta.",
+    "description": "Aprenda Judaísmo de forma estruturada através de trilhas, biblioteca e uma jornada de aprendizado clara. Progresso salvo neste aparelho, sem conta.",
     "dir": "ltr",
     "display": "standalone",
     "icons": [
+        {
+            "purpose": "any",
+            "sizes": "any",
+            "src": "assets/icons/icon.svg",
+            "type": "image/svg+xml"
+        },
         {
             "purpose": "any",
             "sizes": "192x192",
@@ -29,13 +35,13 @@
     ],
     "id": "./index.html",
     "lang": "pt-BR",
-    "name": "Binah \u2014 Da curiosidade ao entendimento",
+    "name": "Binah — Da curiosidade ao entendimento",
     "orientation": "portrait",
     "scope": "./",
     "short_name": "Binah",
     "shortcuts": [
         {
-            "description": "Ver seu progresso e a pr\u00f3xima fase",
+            "description": "Ver seu progresso e a próxima fase",
             "icons": [
                 {
                     "sizes": "192x192",
@@ -61,7 +67,7 @@
             "url": "./roots/trilhas/trilhas.html"
         },
         {
-            "description": "Consultar artigos e gloss\u00e1rio",
+            "description": "Consultar artigos e glossário",
             "icons": [
                 {
                     "sizes": "192x192",
