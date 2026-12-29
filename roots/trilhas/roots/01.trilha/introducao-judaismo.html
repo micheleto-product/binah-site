@@ -8,7 +8,7 @@
 
     <title>Binah | Introdução ao Judaísmo</title>
 
-    <link rel="stylesheet" href="introducao-judaismo.css">
+    <link rel="stylesheet" href="style/introducao-judaismo.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,16 +25,16 @@
 
         <div class="container navbar">
 
-            <a href="index.html" class="logo">
+            <a href="../../../../index.html" class="logo">
                 BINAH
             </a>
 
             <nav class="desktop-menu">
 
-                <a href="trilhas.html">Trilhas</a>
-                <a href="biblioteca.html">Biblioteca</a>
-                <a href="dashboard.html">Progresso</a>
-                <a href="perfil.html">Perfil</a>
+                <a href="../../trilhas.html">Trilhas</a>
+                <a href="../../../biblioteca/biblioteca.html">Biblioteca</a>
+                <a href="../../../painel/dashboard.html">Progresso</a>
+                <a href="../../../perfil/perfil.html">Perfil</a>
 
             </nav>
 
@@ -54,10 +54,10 @@
 
     <div class="mobile-menu" id="mobileMenu">
 
-        <a href="trilhas.html">Trilhas</a>
-        <a href="biblioteca.html">Biblioteca</a>
-        <a href="dashboard.html">Progresso</a>
-        <a href="perfil.html">Perfil</a>
+        <a href="../../trilhas.html">Trilhas</a>
+        <a href="../../../biblioteca/biblioteca.html">Biblioteca</a>
+        <a href="../../../painel/dashboard.html">Progresso</a>
+        <a href="../../../perfil/perfil.html">Perfil</a>
 
     </div>
 
@@ -69,7 +69,7 @@
 
             <div class="breadcrumb">
 
-                <a href="trilhas.html">Trilhas</a>
+                <a href="../../trilhas.html">Trilhas</a>
 
                 <span>›</span>
 
@@ -154,7 +154,7 @@
                     </h2>
 
                     <span>
-                        48%
+                        <span data-binah-progress-percent>0%</span>
                     </span>
 
                 </div>
@@ -166,7 +166,7 @@
                 </div>
 
                 <p>
-                    12 de 25 lições concluídas
+                    <span data-binah-progress-count>0 de 52 lições concluídas</span>
                 </p>
 
             </div>
@@ -196,7 +196,7 @@
                 <div class="lessons-grid lessons-grid-4">
 
                     <div class="lesson-card completed">
-                        <a href="o-que-e-judaismo.html">
+                        <a href="roots/modulo-01/roots/o-que-e-judaismo.html">
 
                             <div class="status">
                                 ✓
@@ -213,7 +213,7 @@
                     </div>
 
                     <div class="lesson-card completed">
-                        <a href="quem-sao-os-judeus.html">
+                        <a href="roots/modulo-01/roots/quem-sao-os-judeus.html">
 
                             <div class="status">
                                 ✓
@@ -230,7 +230,7 @@
                     </div>
 
                     <div class="lesson-card completed">
-                        <a href="historia-do-povo-judeu.html">
+                        <a href="roots/modulo-01/roots/historia-do-povo-judeu.html">
 
                             <div class="status">
                                 ✓
@@ -247,7 +247,7 @@
                     </div>
 
                     <div class="lesson-card completed">
-                        <a href="correntes-do-judaismo.html">
+                        <a href="roots/modulo-01/roots/correntes-do-judaismo.html">
 
                             <div class="status">
                                 ✓
@@ -289,7 +289,7 @@
 
                 </div>
 
-                <a href="modulo-2-textos-sagrados.html" class="module-link-card">
+                <a href="roots/modulo-02/textos-sagrados.html" class="module-link-card">
 
                     <div class="module-link-info">
 
@@ -299,7 +299,7 @@
                         </p>
 
                         <span class="module-link-status">
-                            Em andamento — lição atual: Torá
+                            Disponível
                         </span>
 
                     </div>
@@ -332,7 +332,7 @@
 
                 </div>
 
-                <a href="modulo-3-praticas-judaicas.html" class="module-link-card">
+                <a href="roots/modulo-03/modulo-3-praticas-judaicas.html" class="module-link-card">
 
                     <div class="module-link-info">
 
@@ -375,7 +375,7 @@
 
                 </div>
 
-                <a href="modulo-4-festas-judaicas.html" class="module-link-card">
+                <a href="roots/modulo-04/modulo-4-festas-judaicas.html" class="module-link-card">
 
                     <div class="module-link-info">
 
@@ -437,7 +437,7 @@
                     </h3>
 
                     <p>
-                        Fundamentos concluídos.
+                        Comece pelos fundamentos, no seu ritmo.
                     </p>
 
                 </div>
@@ -449,7 +449,7 @@
                     </h3>
 
                     <p>
-                        7 dias consecutivos estudando.
+                        Marque lições concluídas para acompanhar seu avanço.
                     </p>
 
                 </div>
@@ -515,8 +515,9 @@
 
     </footer>
 
-    <script src="introducao-judaismo.js"></script>
+    <script src="script/introducao-judaismo.js"></script>
 
+    <script src="../../../../assets/binah-progress.js"></script>
 </body>
 
 </html>

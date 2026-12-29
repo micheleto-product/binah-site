@@ -25,24 +25,22 @@
 
         <div class="container navbar">
 
-            <a href="index.html" class="logo">
+            <a href="../../index.html" class="logo">
                 BINAH
             </a>
 
             <nav class="desktop-menu">
 
-                <a href="#">Trilhas</a>
-                <a href="#">Biblioteca</a>
-                <a href="#">Progresso</a>
-                <a href="#">Perfil</a>
+                <a href="trilhas.html">Trilhas</a>
+                <a href="../biblioteca/biblioteca.html">Biblioteca</a>
+                <a href="../painel/dashboard.html">Progresso</a>
+                <a href="../perfil/perfil.html">Perfil</a>
 
             </nav>
 
             <div class="nav-actions">
 
-                <button class="btn-secondary">
-                    Configurações
-                </button>
+                <a href="../biblioteca/biblioteca.html"><button class="btn-secondary">Biblioteca</button></a>
 
                 <button class="mobile-toggle" id="mobileToggle">
 
@@ -62,10 +60,10 @@
 
     <div class="mobile-menu" id="mobileMenu">
 
-        <a href="#">Trilhas</a>
-        <a href="#">Biblioteca</a>
-        <a href="#">Progresso</a>
-        <a href="#">Perfil</a>
+        <a href="trilhas.html">Trilhas</a>
+        <a href="../biblioteca/biblioteca.html">Biblioteca</a>
+        <a href="../painel/dashboard.html">Progresso</a>
+        <a href="../perfil/perfil.html">Perfil</a>
 
     </div>
 
@@ -102,24 +100,22 @@
                         <div>
 
                             <h3>
-                                Introdução ao Judaísmo
+                                Todas as trilhas
                             </h3>
 
                             <p>
-                                12 de 25 lições concluídas
+                                <span data-binah-progress-count>0 de 52 lições concluídas</span>
                             </p>
 
                         </div>
 
-                        <div class="percentage">
-                            48%
-                        </div>
+                        <div class="percentage" data-binah-progress-percent>0%</div>
 
                     </div>
 
                     <div class="progress-bar">
 
-                        <div class="progress-fill"></div>
+                        <div class="progress-fill" data-binah-progress-bar style="width:0%"></div>
 
                     </div>
 
@@ -150,7 +146,7 @@
             <!-- MÓDULO 1 -->
 
             <div class="module reveal"> 
-                <a href="/assets/assets/introducao-judaismo.html">
+                <a href="roots/01.trilha/introducao-judaismo.html">
 
                     <div class="module-header">
 
@@ -159,21 +155,21 @@
                         </h3>
 
                         <span>
-                            Concluído
+                            Disponível
                         </span>
 
                     </div>
 
-                    <div class="lesson completed">
-                        ✓ O que é Judaísmo
+                    <div class="lesson">
+                        ○ O que é Judaísmo
                     </div>
 
-                    <div class="lesson completed">
-                        ✓ Quem são os Judeus
+                    <div class="lesson">
+                        ○ Quem são os Judeus
                     </div>
 
-                    <div class="lesson completed">
-                        ✓ História do Povo Judeu
+                    <div class="lesson">
+                        ○ História do Povo Judeu
                     </div>
                 </a>
             </div>
@@ -189,13 +185,13 @@
                     </h3>
 
                     <span>
-                        Em andamento
+                        Disponível
                     </span>
 
                 </div>
 
-                <div class="lesson current">
-                    ● Torá
+                <div class="lesson">
+                    ○ Torá
                 </div>
 
                 <div class="lesson">
@@ -219,20 +215,20 @@
                     </h3>
 
                     <span>
-                        Bloqueado
+                        Disponível
                     </span>
 
                 </div>
 
-                <div class="lesson locked">
+                <div class="lesson">
                     ○ Shabat
                 </div>
 
-                <div class="lesson locked">
+                <div class="lesson">
                     ○ Festas Judaicas
                 </div>
 
-                <div class="lesson locked">
+                <div class="lesson">
                     ○ Kashrut
                 </div>
 
@@ -259,67 +255,11 @@
             </div>
 
             <div class="trail-grid">
-
-                <div class="trail-card reveal">
-
-                    <div class="trail-icon">
-                        א
-                    </div>
-
-                    <h3>
-                        Hebraico Básico
-                    </h3>
-
-                    <p>
-                        Aprenda termos essenciais.
-                    </p>
-
-                    <span>
-                        18 Lições
-                    </span>
-
-                </div>
-
-                <div class="trail-card reveal">
-
-                    <div class="trail-icon">
-                        ✡
-                    </div>
-
-                    <h3>
-                        História Judaica
-                    </h3>
-
-                    <p>
-                        Da antiguidade até hoje.
-                    </p>
-
-                    <span>
-                        24 Lições
-                    </span>
-
-                </div>
-
-                <div class="trail-card reveal">
-
-                    <div class="trail-icon">
-                        ◈
-                    </div>
-
-                    <h3>
-                        Filosofia Judaica
-                    </h3>
-
-                    <p>
-                        Pensadores e conceitos.
-                    </p>
-
-                    <span>
-                        30 Lições
-                    </span>
-
-                </div>
-
+                <a href="roots/02.trilha/historia-judaica.html"><div class="trail-card reveal"><div class="trail-icon">✡</div><h3>História Judaica</h3><p>Da antiguidade até hoje.</p><span>14 lições</span></div></a>
+                <a href="roots/03.trilha/tora.html"><div class="trail-card reveal"><div class="trail-icon">◈</div><h3>Torá</h3><p>Os cinco livros, módulo a módulo.</p><span>8 lições</span></div></a>
+                <a href="roots/04.trilha/festas-judaicas.html"><div class="trail-card reveal"><div class="trail-icon">✦</div><h3>Festas Judaicas</h3><p>O calendário e o sentido de cada festa.</p><span>9 lições</span></div></a>
+                <a href="roots/05.trilha/hebraico.html"><div class="trail-card reveal"><div class="trail-icon">א</div><h3>Hebraico Básico</h3><p>Letras, sons e escrita.</p><span>3 lições</span></div></a>
+                <div class="trail-card reveal"><div class="trail-icon">○</div><h3>Conversão ao Judaísmo</h3><p>Em breve. Esta trilha ainda está em preparação.</p><span>Em breve</span></div>
             </div>
 
         </div>
@@ -343,9 +283,7 @@
                     está esperando por você.
                 </h2>
 
-                <button class="btn-primary">
-                    Continuar Estudando
-                </button>
+                <a href="roots/01.trilha/introducao-judaismo.html"><button class="btn-primary">Continuar Estudando</button></a>
 
             </div>
 
@@ -378,6 +316,7 @@
 
     <script src="script/trilhas.js"></script>
 
+    <script src="../../assets/binah-progress.js"></script>
 </body>
 
 </html>

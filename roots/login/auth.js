@@ -149,7 +149,7 @@ function initLoginSubmit() {
             button.textContent = "Entrar";
             button.disabled = false;
 
-            window.location.href = "dashboard.html";
+            window.location.href = "../painel/dashboard.html";
 
         }, 900);
 
@@ -186,7 +186,7 @@ function initSignupSubmit() {
 
             setTimeout(() => {
 
-                window.location.href = "dashboard.html";
+                window.location.href = "../painel/dashboard.html";
 
             }, 600);
 
