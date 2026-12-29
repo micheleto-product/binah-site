@@ -173,6 +173,21 @@ var CSS=[
 '.binah-blank{display:inline-block;min-width:140px;text-align:center;border-bottom:3px dashed #C9A44C;color:#E8CF8F;font-weight:700;padding:2px 10px}',
 '.quiz-card form.binah-complete .option{border-radius:999px;box-shadow:0 4px 0 rgba(138,109,43,.7)}',
 '.quiz-card form.binah-complete .option:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(138,109,43,.7)}',
+'.binah-seq{min-height:56px;border:2px dashed rgba(201,164,76,.6);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-family:Inter,sans-serif}',
+'.binah-seq:empty::after{content:"Toque nas palavras abaixo, na ordem certa";color:#CFC7B4;font-size:14px}',
+'.binah-chip{cursor:pointer;background:#101828;color:#F7F4EE;border:2px solid #C9A44C;border-radius:999px;padding:10px 16px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;min-height:44px;box-shadow:0 4px 0 #8A6D2B}',
+'.binah-chip:active{transform:translateY(3px);box-shadow:0 1px 0 #8A6D2B}',
+'.binah-chip[disabled]{opacity:.35;cursor:default;box-shadow:none}',
+'.binah-chip.in-seq{background:rgba(201,164,76,.2);color:#E8CF8F}',
+'.binah-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}',
+'.binah-pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}',
+'.binah-pair-col{display:flex;flex-direction:column;gap:8px}',
+'.binah-pair-btn{cursor:pointer;background:#101828;color:#F7F4EE;border:2px solid rgba(201,164,76,.55);border-bottom-width:5px;border-radius:16px;padding:12px 14px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;min-height:52px;text-align:left;transition:all .15s ease}',
+'.binah-pair-btn:hover{border-color:#C9A44C}',
+'.binah-pair-btn.sel{border-color:#E8CF8F;background:rgba(201,164,76,.22)}',
+'.binah-pair-btn.ok{border-color:#1FA36B;background:rgba(31,163,107,.2);color:#D9F5E7;cursor:default}',
+'.binah-pair-btn.wrong{border-color:#E5534B;background:rgba(229,83,75,.16);animation:binahShake .4s ease}',
+'.binah-pair-btn[disabled]{opacity:.85}',
 '@keyframes binahShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
 '.binah-toast{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(8,12,20,.6);font-family:Inter,system-ui,sans-serif;padding:18px;overflow:hidden}',
 '.binah-toast .box{background:#101828;color:#F7F4EE;border:2px solid #C9A44C;border-radius:28px;padding:28px;text-align:center;max-width:440px;width:100%;animation:binahPop .35s ease;box-shadow:0 10px 0 rgba(0,0,0,.45)}',
@@ -332,12 +347,13 @@ wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});
 var f=wrap.querySelector('a,button');if(f)f.focus();}
 function setupQuiz(lesson){var form=document.getElementById('quizForm');if(!form)return;
-var idx=LESSONS.indexOf(lesson),mode=idx%4; // 0 escolha · 1 verdadeiro/falso · 2 escuta · 3 completar
+var idx=LESSONS.indexOf(lesson),mode=idx%6; // 0 escolha · 1 V/F · 2 escuta · 3 completar · 4 ordenar · 5 pares
 var card=form.closest('.quiz-card'),h2=card?card.querySelector('h2'):null;
 var correctVal0=form.getAttribute('data-correct');
 var textOf=function(o){return o.textContent.replace(/\s+/g,' ').trim();};
 var opts0=Array.prototype.slice.call(form.querySelectorAll('.option'));
 var correctOpt=opts0.filter(function(o){var i=o.querySelector('input');return i&&i.value===correctVal0;})[0];
+if(mode===4&&(!correctOpt||textOf(correctOpt).split(/\s+/).filter(Boolean).length<3))mode=0; // ordenar precisa de 3+ palavras
 if(mode===1&&h2&&correctOpt&&opts0.length>1){
 var wrongs=opts0.filter(function(o){return o!==correctOpt;});
 var showCorrect=(idx%2===0);
@@ -356,7 +372,7 @@ opts.sort(function(){return Math.random()-.5;});
 var submitBtn=form.querySelector('button[type="submit"],button');
 opts.forEach(function(o){form.insertBefore(o,submitBtn);});
 var badge=document.createElement('p');badge.className='binah-quiz-mode';
-badge.textContent=mode===1?'⚖️ Desafio verdadeiro ou falso':mode===2?'🎧 Desafio de escuta: ouça e escolha':mode===3?'🧩 Complete a resposta: toque na opção que falta':'🎯 Desafio de escolha';
+badge.textContent=mode===1?'⚖️ Desafio verdadeiro ou falso':mode===2?'🎧 Desafio de escuta: ouça e escolha':mode===3?'🧩 Complete a resposta: toque na opção que falta':mode===4?'🔢 Ordene a resposta: toque nas palavras na ordem certa':mode===5?'🧩 Combine os pares: toque no termo e no significado':'🎯 Desafio de escolha';
 form.parentNode.insertBefore(badge,form);
 if(mode===3){form.classList.add('binah-complete');
 var blank=document.createElement('p');blank.className='binah-blank-line';
@@ -374,6 +390,76 @@ opts.forEach(function(o,i){parts.push('Opção '+(i+1)+': '+textOf(o));});
 var u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='pt-BR';u.rate=.95;
 window.speechSynthesis.speak(u);}catch(e){}});
 form.parentNode.insertBefore(listen,form);}
+if(mode===4&&correctOpt){
+var words=textOf(correctOpt).split(/\s+/).filter(Boolean);
+if(words.length>=3){
+opts.forEach(function(o){o.style.display='none';});
+var seq=document.createElement('div');seq.className='binah-seq';seq.setAttribute('aria-live','polite');seq.setAttribute('aria-label','Sua sequência');
+var chips=document.createElement('div');chips.className='binah-chips';
+var hidden=document.createElement('label');hidden.className='option';hidden.style.display='none';
+hidden.innerHTML='<input type="radio" name="quiz" value="ord-ok"> '+textOf(correctOpt);
+var hiddenNo=document.createElement('label');hiddenNo.className='option';hiddenNo.style.display='none';
+hiddenNo.innerHTML='<input type="radio" name="quiz" value="ord-no"> sequência incorreta';
+form.insertBefore(seq,submitBtn);form.insertBefore(chips,submitBtn);
+form.insertBefore(hidden,submitBtn);form.insertBefore(hiddenNo,submitBtn);
+form.setAttribute('data-correct','ord-ok');
+form.setAttribute('data-success','✓ Correto! A resposta certa é: '+textOf(correctOpt)+'.');
+var picked=[];
+var sync=function(){seq.innerHTML='';
+picked.forEach(function(w,i){var c=document.createElement('button');c.type='button';c.className='binah-chip in-seq';
+c.textContent=w;c.setAttribute('aria-label','Remover '+w+' da sequência');
+c.addEventListener('click',function(){picked.splice(i,1);sync();});seq.appendChild(c);});
+Array.prototype.forEach.call(chips.children,function(c){
+var used=picked.filter(function(w){return w===c.getAttribute('data-word');}).length;
+var total=words.filter(function(w){return w===c.getAttribute('data-word');}).length;
+c.disabled=used>=total;});
+var done=picked.length===words.length;
+hidden.querySelector('input').checked=done&&picked.join(' ')===words.join(' ');
+hiddenNo.querySelector('input').checked=done&&picked.join(' ')!==words.join(' ');};
+words.map(function(w,i){return{w:w,i:i};}).sort(function(){return Math.random()-.5;}).forEach(function(o){
+var c=document.createElement('button');c.type='button';c.className='binah-chip';c.textContent=o.w;
+c.setAttribute('data-word',o.w);c.setAttribute('aria-label','Adicionar '+o.w);
+c.addEventListener('click',function(){if(picked.length<words.length){picked.push(o.w);sync();}});
+chips.appendChild(c);});
+sync();}}
+if(mode===5){
+var PAIRS=[['Shabat','descanso semanal, de sexta ao pôr do sol até sábado'],['Torá','os cinco livros de Moisés'],['Tanach','a Bíblia hebraica'],['Talmud','comentários e debates dos sábios'],['Kashrut','leis alimentares judaicas'],['Tefilá','oração'],['Chanucá','festa das luzes, de oito noites'],['Pessach','festa da liberdade, a saída do Egito'],['Sucot','festa das cabanas'],['Purim','festa do livro de Ester'],['Rosh Hashaná','ano novo judaico'],['Yom Kipur','dia do perdão e do jejum'],['Shavuot','entrega da Torá no monte Sinai'],['Alef-Bet','alfabeto hebraico'],['Bereshit','Gênesis, primeiro livro da Torá'],['Shemot','Êxodo, segundo livro da Torá'],['Vayikra','Levítico, terceiro livro da Torá'],['Bamidbar','Números, quarto livro da Torá'],['Devarim','Deuteronômio, quinto livro da Torá'],['Menorá','candelabro de sete braços'],['Sinagoga','casa de oração e estudo'],['Rabino','mestre e guia da comunidade'],['Mezuzá','pergaminho com versos afixado na porta'],['Talit','manto de oração com franjas']];
+var start=(idx*3)%PAIRS.length,pickedPairs=[0,1,2].map(function(i){return PAIRS[(start+i)%PAIRS.length];});
+opts.forEach(function(o){o.style.display='none';});
+var hint=document.createElement('p');hint.className='binah-blank-line';
+hint.textContent='Combine os 3 pares para liberar a conferência.';hint.setAttribute('aria-live','polite');
+var grid=document.createElement('div');grid.className='binah-pairs';
+var colL=document.createElement('div');colL.className='binah-pair-col';
+var colR=document.createElement('div');colR.className='binah-pair-col';
+grid.appendChild(colL);grid.appendChild(colR);
+var hiddenP=document.createElement('label');hiddenP.className='option';hiddenP.style.display='none';
+hiddenP.innerHTML='<input type="radio" name="quiz" value="par-ok"> pares combinados';
+form.insertBefore(hint,submitBtn);form.insertBefore(grid,submitBtn);form.insertBefore(hiddenP,submitBtn);
+form.setAttribute('data-correct','par-ok');
+form.setAttribute('data-success','✓ Correto! Você combinou: '+pickedPairs.map(function(pr){return pr[0]+' = '+pr[1];}).join('; ')+'.');
+var selTerm=null,matched=0,wrongPairs=0;
+var mkBtn=function(txt,side,pairIdx){var b=document.createElement('button');b.type='button';b.className='binah-pair-btn';
+b.textContent=txt;b.setAttribute('data-pair',pairIdx);b.setAttribute('data-side',side);
+b.setAttribute('aria-label',(side==='term'?'Termo: ':'Significado: ')+txt);
+b.addEventListener('click',function(){
+if(b.disabled)return;
+if(side==='term'){colL.querySelectorAll('.binah-pair-btn').forEach(function(x){x.classList.remove('sel');});
+selTerm=b;b.classList.add('sel');return;}
+if(!selTerm){guideToast('Toque primeiro em um termo, depois no significado dele.');return;}
+if(selTerm.getAttribute('data-pair')===b.getAttribute('data-pair')){
+selTerm.classList.remove('sel');selTerm.classList.add('ok');selTerm.disabled=true;
+b.classList.add('ok');b.disabled=true;selTerm=null;matched++;
+beep('good',load().sound);
+if(matched===pickedPairs.length){hiddenP.querySelector('input').checked=true;
+hint.textContent='Pares combinados! Toque em conferir para ganhar o bônus.'+(wrongPairs?' Erros no caminho: '+wrongPairs+'.':' Sem errar nenhum par!');}
+else hint.textContent='Isso! '+matched+' de '+pickedPairs.length+' pares combinados.';}
+else{wrongPairs++;b.classList.add('wrong');var st=selTerm;
+setTimeout(function(){b.classList.remove('wrong');},450);
+hint.textContent='Esse significado não é de '+st.textContent+'. Tente outro.';beep('bad',load().sound);}});
+return b;};
+pickedPairs.forEach(function(pr,i){colL.appendChild(mkBtn(pr[0],'term',i));});
+pickedPairs.map(function(pr,i){return{pr:pr,i:i};}).sort(function(){return Math.random()-.5;})
+.forEach(function(o){colR.appendChild(mkBtn(o.pr[1],'meaning',o.i));});}
 var result=document.getElementById('quizResult');
 form.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();
 var chosen=form.querySelector('input[name="quiz"]:checked');
