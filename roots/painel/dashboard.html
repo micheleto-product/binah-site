@@ -63,22 +63,31 @@
 
     <section class="hero"><div class="container"><div class="hero-content reveal">
       <span class="eyebrow">Progresso</span>
-      <h1>Seu progresso, neste aparelho.</h1>
-      <p>O Binah MVP é gratuito e não pede conta. As lições que você marca como concluídas ficam salvas neste navegador.</p>
+      <h1>Sua jornada, fase a fase.</h1>
+      <p>O Binah MVP é gratuito e não pede conta. Cada lição concluída vale 20 XP, sobe seu nível e desbloqueia conquistas. Tudo fica salvo neste navegador, sem conta.</p>
     </div></div></section>
     <section class="stats-section"><div class="container"><div class="stats-grid">
+      <div class="stat-card reveal"><span class="stat-label">Nível</span><strong data-binah-level>Nível 1 · Curioso</strong><p data-binah-xp>0 XP</p><div class="progress-bar"><div class="progress-fill" data-binah-xp-bar style="width:0%"></div></div><p data-binah-level-next>Faltam 100 XP para o nível 2</p></div>
       <div class="stat-card reveal"><span class="stat-label">Progresso total</span><strong data-binah-progress-percent>0%</strong><p data-binah-progress-count>0 de 52 lições concluídas</p></div>
-      <div class="stat-card reveal"><span class="stat-label">Lições concluídas</span><strong data-binah-progress-done>0</strong><p>de 52 lições nas trilhas</p></div>
-      <div class="stat-card reveal"><span class="stat-label">Trilhas disponíveis</span><strong>5</strong><p>Introdução, História, Torá, Festas e Hebraico</p></div>
-      <div class="stat-card reveal"><span class="stat-label">Conta</span><strong>Sem conta</strong><p>Progresso local, sem cadastro</p></div>
+      <div class="stat-card reveal"><span class="stat-label">Sequência</span><strong data-binah-streak>0 dias de sequência</strong><p>Conclua uma fase hoje para começar</p></div>
+      <div class="stat-card reveal"><span class="stat-label">Conquistas</span><strong data-binah-ach-count>0 de 13 conquistas</strong><p>Desbloqueie completando fases e trilhas</p></div>
     </div></div></section>
     <section class="continue-section"><div class="container"><div class="continue-card reveal">
-      <span class="card-label">Continuar estudando</span>
-      <h2>Escolha o próximo passo</h2>
-      <div class="progress-bar"><div class="progress-fill" data-binah-progress-bar style="width:0%"></div></div>
-      <p>Comece pela Introdução ao Judaísmo ou retome qualquer trilha. Ao terminar uma lição, marque como concluída no fim da página.</p>
-      <a href="../trilhas/trilhas.html"><button class="btn-primary">Ver Trilhas</button></a>
+      <span class="card-label">Próximo desafio</span>
+      <h2 data-binah-next-title>O que é Judaísmo</h2>
+      <p data-binah-next-sub>Introdução ao Judaísmo · vale 20 XP</p>
+      <a class="btn-primary" data-binah-next-link href="../trilhas/roots/01.trilha/roots/modulo-01/roots/o-que-e-judaismo.html">Jogar esta fase</a>
     </div></div></section>
+    <section class="continue-section"><div class="container">
+      <span class="card-label">Mapa da jornada</span><h2>52 fases, 5 trilhas</h2>
+      <p>Fases concluídas ficam douradas. A fase pulsante é o seu próximo passo. Você pode abrir qualquer fase, na ordem que quiser.</p>
+      <div class="binah-map" data-binah-map aria-label="Mapa completo da jornada"></div>
+    </div></section>
+    <section class="continue-section"><div class="container">
+      <span class="card-label">Conquistas</span><h2>Medalhas da jornada</h2>
+      <div class="binah-ach" data-binah-achievements></div>
+    </div></section>
+    
     <!-- FOOTER -->
 
     <footer class="footer">
