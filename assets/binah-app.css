@@ -1,0 +1,294 @@
+/* Binah app: PWA, onboarding, instalação e lembretes locais.
+   Complementa assets/binah-progress.js sem alterar o jogo/progresso. */
+
+.binah-app-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Botão flutuante de instalação ---------- */
+.binah-install {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 2px solid #C9A44C;
+  border-radius: 999px;
+  background: #101828;
+  color: #F7F4EE;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .45), 0 16px 36px rgba(0, 0, 0, .35);
+}
+.binah-install:hover { transform: translateY(-2px); }
+.binah-install:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+.binah-install .binah-install-mark { color: #E8CF8F; font-size: 18px; line-height: 1; }
+.binah-install[hidden] { display: none; }
+
+/* ---------- Avisos (toast acessível) ---------- */
+.binah-app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+  width: min(92vw, 480px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid rgba(201, 164, 76, .65);
+  border-radius: 20px;
+  background: rgba(16, 24, 40, .98);
+  color: #F7F4EE;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .4), 0 20px 44px rgba(0, 0, 0, .4);
+  animation: binahAppPop .3s ease;
+}
+.binah-app-toast p { margin: 0; flex: 1; }
+.binah-app-toast .binah-app-toast-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Botões do app ---------- */
+.binah-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: #C9A44C;
+  color: #101828;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #8A6D2B;
+  transition: transform .12s ease;
+}
+.binah-app-btn:hover { transform: translateY(-2px); }
+.binah-app-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #8A6D2B; }
+.binah-app-btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+.binah-app-btn.ghost {
+  background: transparent;
+  color: #F7F4EE;
+  border: 2px solid rgba(247, 244, 238, .5);
+  box-shadow: none;
+}
+.binah-app-btn.small { min-height: 44px; padding: 9px 16px; font-size: 14px; border-radius: 999px; }
+.binah-app-btn:focus-visible,
+.binah-install:focus-visible,
+.binah-onboard input:focus-visible,
+.binah-onboard label:focus-within {
+  outline: 3px solid #E8CF8F;
+  outline-offset: 3px;
+}
+
+/* ---------- Onboarding ---------- */
+.binah-onboard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(8, 12, 20, .68);
+  overflow-y: auto;
+}
+.binah-onboard {
+  width: min(100%, 520px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 28px;
+  border: 2px solid #C9A44C;
+  border-radius: 28px;
+  background: #101828;
+  color: #F7F4EE;
+  font-family: Inter, system-ui, sans-serif;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, .45), 0 28px 64px rgba(0, 0, 0, .5);
+  animation: binahAppPop .35s ease;
+}
+@keyframes binahAppPop {
+  from { transform: scale(.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.binah-onboard .binah-onboard-mark {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border: 2px solid #C9A44C;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  color: #E8CF8F;
+}
+.binah-onboard h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.binah-onboard .binah-onboard-lead {
+  margin: 0 auto 18px;
+  max-width: 42ch;
+  text-align: center;
+  color: #CFC7B4;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.binah-onboard-progress {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.binah-onboard-progress li {
+  width: 44px; height: 8px;
+  border-radius: 99px;
+  background: rgba(247, 244, 238, .22);
+}
+.binah-onboard-progress li.on { background: #C9A44C; }
+.binah-onboard fieldset { border: 0; margin: 0; padding: 0; }
+.binah-onboard legend {
+  margin: 0 0 12px;
+  padding: 0;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.binah-onboard .binah-onboard-hint { margin: -4px 0 14px; color: #CFC7B4; font-size: 14px; line-height: 1.5; }
+.binah-onboard-options { display: grid; gap: 10px; }
+.binah-onboard-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 2px solid rgba(201, 164, 76, .35);
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.binah-onboard-option:hover { border-color: #C9A44C; transform: translateY(-1px); }
+.binah-onboard-option:has(input:checked) {
+  border-color: #C9A44C;
+  background: rgba(201, 164, 76, .14);
+}
+.binah-onboard-option input {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  margin-top: 2px;
+  accent-color: #C9A44C;
+}
+.binah-onboard-option strong { display: block; font-size: 15px; }
+.binah-onboard-option small { display: block; margin-top: 2px; color: #CFC7B4; font-size: 13px; line-height: 1.45; }
+.binah-onboard-time {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.binah-onboard-time input[type="time"] {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid rgba(201, 164, 76, .55);
+  border-radius: 14px;
+  background: #0D1B2A;
+  color: #F7F4EE;
+  font: inherit;
+  font-weight: 700;
+  color-scheme: dark;
+}
+.binah-onboard-time input[type="time"][disabled] { opacity: .45; }
+.binah-onboard-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.binah-onboard-actions .binah-onboard-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+.binah-onboard-skip {
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  background: none;
+  color: #CFC7B4;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.binah-onboard-skip:focus-visible { outline: 3px solid #E8CF8F; outline-offset: 3px; border-radius: 8px; }
+.binah-onboard-error { margin: 12px 0 0; color: #F3B3AE; font-size: 14px; }
+
+/* ---------- Cartão de preferências (Progresso/Perfil) ---------- */
+.binah-app-settings {
+  margin: 18px auto;
+  max-width: 860px;
+  padding: 20px;
+  border: 2px solid rgba(201, 164, 76, .45);
+  border-radius: 22px;
+  background: rgba(16, 24, 40, .94);
+  color: #F7F4EE;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .35);
+}
+.binah-app-settings h3 {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  color: #E8CF8F;
+  font-size: 19px;
+}
+.binah-app-settings p { margin: 0 0 8px; color: #CFC7B4; line-height: 1.55; font-size: 15px; }
+.binah-app-settings .binah-app-settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .binah-onboard { padding: 22px 18px; border-radius: 24px; }
+  .binah-onboard-actions { justify-content: center; }
+  .binah-onboard-actions .binah-onboard-nav { margin-left: 0; justify-content: center; }
+  .binah-install { font-size: 14px; padding: 11px 15px; }
+  .binah-app-toast { bottom: calc(148px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binah-onboard,
+  .binah-app-toast { animation: none; }
+  .binah-install,
+  .binah-app-btn,
+  .binah-onboard-option { transition: none; }
+  .binah-install:hover,
+  .binah-app-btn:hover,
+  .binah-onboard-option:hover { transform: none; }
+}

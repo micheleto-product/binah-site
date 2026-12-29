@@ -9,6 +9,8 @@ Plataforma de aprendizado guiado de judaísmo, em versão MVP gratuita e sem con
 - Trilha Conversão ao Judaísmo marcada como em breve, fora do MVP
 - Progresso local real no navegador (localStorage), sem backend, sem login, sem pagamento, sem comunidade e sem IA
 - Biblioteca com glossário e cartões ligados às lições relacionadas
+- App instalável (PWA): `manifest.webmanifest`, ícones 192/512/maskable gerados localmente (`tools/generate-icons.py`) e service worker offline (`service-worker.js`) que guarda a casca do app e as páginas visitadas
+- Onboarding de primeira visita (meta, nível e lembrete opcional) e lembretes locais opt-in, tudo salvo neste aparelho em `assets/binah-app.js`, sem conta, sem servidor e sem push
 
 ## Rodar local
 

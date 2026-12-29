@@ -4,15 +4,16 @@
 var LESSONS=[{"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/o-que-e-judaismo.html", "t": "O que é Judaísmo", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/quem-sao-os-judeus.html", "t": "Quem são os Judeus", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/historia-do-povo-judeu.html", "t": "História do Povo Judeu", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/correntes-do-judaismo.html", "t": "Correntes do Judaísmo", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/tora.html", "t": "Torá", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/tanach.html", "t": "Tanach", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/talmud.html", "t": "Talmud", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/comentarios-judaicos.html", "t": "Comentários Judaicos", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/shabat/shabat.html", "t": "Shabat", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/tefila/tefila-oracoes.html", "t": "Tefilá (Orações)", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/kashrut/kashrut.html", "t": "Kashrut", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/ciclo-da-vida-judaica/ciclo-da-vida-judaica.html", "t": "Ciclo da Vida Judaica", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/rosh-hashana/rosh-hashana.html", "t": "Rosh Hashaná", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/yom-kipur/yom-kipur.html", "t": "Yom Kipur", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/sucot/sucot.html", "t": "Sucot", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/chanuca/chanuca.html", "t": "Chanucá", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/purim/purim.html", "t": "Purim", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/pessach/pessach.html", "t": "Pessach", "tr": "1"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/01-patriarcas/patriarcas.html", "t": "Patriarcas", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/02-exodo/exodo.html", "t": "Êxodo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/03-reino-de-israel/reino-de-israel.html", "t": "Reino de Israel", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/04-primeiro-templo/primeiro-templo.html", "t": "Primeiro Templo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/destruicao-do-templo/destruicao-do-templo.html", "t": "Destruição do Templo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/periodo-helenistico/periodo-helenistico.html", "t": "Período Helenístico", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/retorno-do-exilio/retorno-do-exilio.html", "t": "Retorno do Exílio", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/comunidade-judaicas/comunidades-judaicas.html", "t": "Comunidades Judaicas", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/expulsoes/expulsoes.html", "t": "Expulsões", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/idade-media/idade-media.html", "t": "Idade Média", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/criacao-de-israel/criacao-de-israel.html", "t": "Criação de Israel", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/holocausto/holocausto.html", "t": "Holocausto", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/israel-contemporaneo/israel-contemporaneo.html", "t": "Israel Contemporâneo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/sionismo/sionismo.html", "t": "Sionismo", "tr": "2"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/como-estudar/como-estudar.html", "t": "Como Estudar", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/estrutura-da-tora/estrutura-da-tora.html", "t": "Estrutura da Torá", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/o-que-e-a-tora/o-que-e-a-tora.html", "t": "O que é a Torá", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-02/roots/estudo-do-livro.html", "t": "Bereshit — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-03/roots/shemot-estudo-do-livro.html", "t": "Shemot — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-04/roots/vayikra-estudo-do-livro.html", "t": "Vayikra — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-05/roots/bamidbar-estudo-do-livro.html", "t": "Bamidbar — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-06/roots/estudo-do-livro.html", "t": "Devarim — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/kipur/festas-yom-kipur.html", "t": "Yom Kipur — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/rosh-hashana/festas-rosh-hashana.html", "t": "Rosh Hashaná — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/sucot/festas-sucot.html", "t": "Sucot — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/chanuca/chanuca.html", "t": "Chanucá — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/lag-baromer/lag-baomer.html", "t": "Lag BaOmer — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/purim/festas-purim.html", "t": "Purim — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/pessach/biblicas-pessach.html", "t": "Pessach — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/shavuot/biblicas-shavuot.html", "t": "Shavuot — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/sucot/biblicas-sucot.html", "t": "Sucot — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/escrita/escrita.html", "t": "Escrita — Alef-Bet", "tr": "5"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/letras/letras.html", "t": "Letras — Alef-Bet", "tr": "5"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/sons/sons.html", "t": "Sons — Alef-Bet", "tr": "5"}];
 var TRAILS={'01':'Introdução ao Judaísmo','02':'História Judaica','03':'Torá','04':'Festas Judaicas','05':'Hebraico Básico'};
 var XP=20,QUIZ_XP=5,CHEST_XP=30,MAX_HEARTS=5,REGEN_MS=30*60*1000;
-var KEY='binah-progress-v3',OLD2='binah-progress-v2',OLD1='binah-progress-v1';
+var KEY='binah-progress-v4',OLD3='binah-progress-v3',OLD2='binah-progress-v2',OLD1='binah-progress-v1';
 var LEVELS=[{n:1,name:'Curioso',xp:0},{n:2,name:'Explorador',xp:100},{n:3,name:'Estudante',xp:260},{n:4,name:'Leitor',xp:460},{n:5,name:'Conhecedor',xp:700},{n:6,name:'Sábio em formação',xp:1040}];
 var LEAGUES=[{name:'Bronze',xp:0,icon:'◆'},{name:'Prata',xp:100,icon:'◆'},{name:'Ouro',xp:250,icon:'◆'},{name:'Safira',xp:450,icon:'◆'},{name:'Rubi',xp:700,icon:'◆'}];
 var BASE='';var se=document.currentScript;
 if(se&&se.getAttribute('src')){var src=se.getAttribute('src');BASE=src.slice(0,src.indexOf('assets/binah-progress.js'));}
 function pad(n){return String(n).padStart(2,'0');}
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-function fresh(done){return{done:done||{},bonus:0,hearts:MAX_HEARTS,heartsAt:Date.now(),chests:{},mistakes:[],quiz:{},sound:true,xpLog:[]};}
+function fresh(done){return{done:done||{},bonus:0,hearts:MAX_HEARTS,heartsAt:Date.now(),chests:{},mistakes:[],quiz:{},sound:true,xpLog:[],gems:0,missions:{},srs:{},freezes:0,frozenDays:{},dailyGoal:20,activity:{}};}
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.done){r=Object.assign(fresh(),r);regen(r);return r;}
+var o3=JSON.parse(localStorage.getItem(OLD3));if(o3&&o3.done){var m3=Object.assign(fresh(),o3);save(m3);return m3;}
 var o2=JSON.parse(localStorage.getItem(OLD2));if(o2&&o2.done){var m=fresh(o2.done);save(m);return m;}
 var o1=JSON.parse(localStorage.getItem(OLD1));if(Array.isArray(o1)){var done={};o1.forEach(function(p){done[p]=null;});var m1=fresh(done);save(m1);return m1;}}catch(e){}return fresh();}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
@@ -22,7 +23,7 @@ if(add>0){s.hearts=Math.min(MAX_HEARTS,s.hearts+add);s.heartsAt=s.hearts>=MAX_HE
 function isDone(s,p){return Object.prototype.hasOwnProperty.call(s.done,p);}
 function moduleKey(l){var m=l.p.match(/(0\d\.trilha.*?modulo-\d+)/);return m?m[1]:l.p;}
 function modules(){var seen={},out=[];LESSONS.forEach(function(l){var k=moduleKey(l);if(!seen[k]){seen[k]={key:k,tr:l.tr,lessons:[]};out.push(seen[k]);}seen[k].lessons.push(l);});return out;}
-function streak(s){var days={};Object.keys(s.done).forEach(function(p){if(s.done[p])days[s.done[p]]=1;});
+function streak(s){var days={};Object.keys(s.done).forEach(function(p){if(s.done[p])days[s.done[p]]=1;});Object.keys(s.activity||{}).forEach(function(d){days[d]=1;});Object.keys(s.frozenDays||{}).forEach(function(d){days[d]=1;});
 var d=new Date();if(!days[dkey(d)])d.setDate(d.getDate()-1);var n=0;while(days[dkey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 function levelFor(xp){var cur=LEVELS[0],next=null;for(var i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i].xp)cur=LEVELS[i];else{next=LEVELS[i];break;}}
 return{cur:cur,next:next,pct:next?Math.round((xp-cur.xp)/(next.xp-cur.xp)*100):100};}
@@ -41,10 +42,47 @@ var list=[{icon:'◆',name:'Primeiro passo',desc:'Conclua sua primeira fase',ok:
 {icon:'◕',name:'Sequência de 7 dias',desc:'Jogue em 7 dias seguidos',ok:st>=7},
 {icon:'⬢',name:'Nível Estudante',desc:'Alcance o nível 3',ok:levelFor(xp).cur.n>=3},
 {icon:'♥',name:'Sem tropeçar',desc:'Acerte 10 quizzes de primeira',ok:Object.keys(s.quiz).filter(function(k){return s.quiz[k].firstTry;}).length>=10},
-{icon:'▣',name:'Caçador de baús',desc:'Abra 3 baús de módulo',ok:Object.keys(s.chests).length>=3}];
+{icon:'▣',name:'Caçador de baús',desc:'Abra 3 baús de módulo',ok:Object.keys(s.chests).length>=3},
+{icon:'💎',name:'Primeiras gemas',desc:'Ganhe 30 gemas jogando',ok:(s.gems||0)>=30},
+{icon:'🎯',name:'Missão cumprida',desc:'Complete uma missão diária',ok:Object.keys(s.missions||{}).length>=1},
+{icon:'🧠',name:'Memória viva',desc:'Faça 5 revisões espaçadas',ok:Object.keys(s.srs||{}).filter(function(k){return s.srs[k].reviews>=1;}).length>=5}];
 Object.keys(TRAILS).forEach(function(tr){var t=trailStats(s,tr);
 list.push({icon:'✦',name:'Trilha completa',desc:'Complete '+TRAILS[tr],ok:t.total>0&&t.done===t.total});});
 return list;}
+
+function todayXp(s){var t=dkey(new Date());return s.xpLog.filter(function(e){return dkey(new Date(e.at))===t;}).reduce(function(a,e){return a+e.xp;},0);}
+function missionsToday(s){var t=dkey(new Date());var doneToday=Object.keys(s.done).filter(function(p){return s.done[p]===t;}).length;
+var quizToday=s.xpLog.filter(function(e){return dkey(new Date(e.at))===t&&e.xp===QUIZ_XP;}).length;
+var reviewedToday=(s.activity&&s.activity[t]&&s.activity[t].reviews)||0;
+return[{id:'lesson',icon:'▶',name:'Complete 1 fase hoje',cur:Math.min(doneToday,1),goal:1,xp:10,gems:5},
+{id:'quiz',icon:'🎯',name:'Acerte 1 quiz hoje',cur:Math.min(quizToday,1),goal:1,xp:5,gems:3},
+{id:'goal',icon:'🔥',name:'Bata sua meta de '+(s.dailyGoal||20)+' XP',cur:Math.min(todayXp(s),s.dailyGoal||20),goal:s.dailyGoal||20,xp:15,gems:8},
+{id:'review',icon:'🧠',name:'Revise 1 erro ou fase',cur:Math.min(reviewedToday,1),goal:1,xp:8,gems:4}].map(function(m){
+m.claimed=!!(s.missions&&s.missions[t+':'+m.id]);m.complete=m.cur>=m.goal;return m;});}
+function claimMission(id){var s=load(),t=dkey(new Date());var m=missionsToday(s).filter(function(x){return x.id===id;})[0];
+if(!m||!m.complete||m.claimed){guideToast(m&&m.claimed?'Missão já resgatada hoje.':'Complete a missão para resgatar.');return;}
+s.missions[t+':'+id]=true;s.bonus+=m.xp;s.gems=(s.gems||0)+m.gems;s.xpLog.push({at:Date.now(),xp:m.xp});save(s);
+beep('win',s.sound);render();guideToast('Missão cumprida! +'+m.xp+' XP e +'+m.gems+' gemas 💎');}
+function srsDue(s){var t=dkey(new Date());return LESSONS.filter(function(l){var r=s.srs&&s.srs[l.p];
+return isDone(s,l.p)&&(!r||r.due<=t);}).slice(0,5);}
+function reviewLesson(p){var s=load(),r=(s.srs&&s.srs[p])||{stage:0,reviews:0};
+var intervals=[1,3,7,14,30];r.stage=Math.min((r.stage||0)+1,intervals.length-1);r.reviews=(r.reviews||0)+1;
+var d=new Date();d.setDate(d.getDate()+intervals[r.stage]);r.due=dkey(d);s.srs[p]=r;
+var t=dkey(new Date());s.activity[t]=s.activity[t]||{};s.activity[t].reviews=(s.activity[t].reviews||0)+1;
+s.gems=(s.gems||0)+2;save(s);render();guideToast('Revisão feita! Próxima em '+intervals[r.stage]+' dias. +2 gemas 💎');}
+function buyWithGems(kind){var s=load();
+if(kind==='heart'){if(s.hearts>=MAX_HEARTS){guideToast('Corações cheios.');return;}
+if((s.gems||0)<10){guideToast('Você precisa de 10 gemas. Complete missões!');return;}
+s.gems-=10;s.hearts=MAX_HEARTS;s.heartsAt=Date.now();guideToast('Corações recarregados! ♥');}
+else{if((s.gems||0)<20){guideToast('Você precisa de 20 gemas para o congelamento.');return;}
+s.gems-=20;s.freezes=(s.freezes||0)+1;guideToast('Congelamento de sequência guardado ❄');}
+save(s);render();}
+function useFreeze(){var s=load();var d=new Date();d.setDate(d.getDate()-1);var y=dkey(d);
+var played=Object.keys(s.done).some(function(p){return s.done[p]===y;})||(s.activity&&s.activity[y]);
+if(played){guideToast('Ontem você jogou, não precisa congelar.');return;}
+if(s.frozenDays[y]){guideToast('Ontem já está congelado.');return;}
+if(!(s.freezes>0)){guideToast('Sem congelamento. Compre com 20 gemas.');return;}
+s.freezes--;s.frozenDays[y]=true;save(s);render();guideToast('Sequência protegida ❄');}
 function stats(s){var done=LESSONS.filter(function(l){return isDone(s,l.p);}).length;
 var xp=done*XP+(s.bonus||0);
 var next=LESSONS.filter(function(l){return !isDone(s,l.p);})[0]||null;var ach=achievements(s,xp);
@@ -52,7 +90,7 @@ var attempts=0,correct=0;Object.keys(s.quiz).forEach(function(k){attempts+=s.qui
 return{done:done,total:LESSONS.length,pct:Math.round(done/LESSONS.length*100),xp:xp,level:levelFor(xp),
 streak:streak(s),next:next,ach:ach,achDone:ach.filter(function(a){return a.ok;}).length,
 hearts:s.hearts,league:leagueFor(weeklyXp(s)),accuracy:attempts?Math.round(correct/attempts*100):null,
-mistakes:s.mistakes.filter(function(m){return !m.reviewed;}).length};}
+mistakes:s.mistakes.filter(function(m){return !m.reviewed;}).length,gems:s.gems||0,todayXp:todayXp(s),dailyGoal:s.dailyGoal||20,missions:missionsToday(s),srsDue:srsDue(s),freezes:s.freezes||0};}
 function currentLesson(){var p=decodeURIComponent(location.pathname);
 for(var i=0;i<LESSONS.length;i++)if(p.endsWith('/'+LESSONS[i].p))return LESSONS[i];return null;}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -128,6 +166,13 @@ var CSS=[
 '.quiz-card .option:has(input:checked){border-color:#C9A44C;background:rgba(201,164,76,.14)}',
 '.quiz-card .option.right{border-color:#1FA36B;background:rgba(31,163,107,.16)}',
 '.quiz-card .option.wrong{border-color:#E5534B;background:rgba(229,83,75,.14);animation:binahShake .4s ease}',
+'.binah-quiz-mode{display:inline-flex;align-items:center;gap:8px;background:rgba(201,164,76,.16);border:2px solid rgba(201,164,76,.55);color:#E8CF8F;border-radius:999px;padding:6px 14px;font-family:Inter,sans-serif;font-size:13px;font-weight:700;margin:0 0 10px}',
+'.binah-listen{cursor:pointer;background:#101828;color:#E8CF8F;border:2px solid #C9A44C;border-radius:999px;padding:10px 18px;font-family:Inter,sans-serif;font-weight:700;font-size:14px;min-height:44px;margin:0 0 12px 8px;box-shadow:0 4px 0 #8A6D2B}',
+'.binah-listen:active{transform:translateY(3px);box-shadow:0 1px 0 #8A6D2B}',
+'.binah-blank-line{font-family:Inter,sans-serif;font-size:17px;margin:4px 0 14px}',
+'.binah-blank{display:inline-block;min-width:140px;text-align:center;border-bottom:3px dashed #C9A44C;color:#E8CF8F;font-weight:700;padding:2px 10px}',
+'.quiz-card form.binah-complete .option{border-radius:999px;box-shadow:0 4px 0 rgba(138,109,43,.7)}',
+'.quiz-card form.binah-complete .option:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(138,109,43,.7)}',
 '@keyframes binahShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
 '.binah-toast{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(8,12,20,.6);font-family:Inter,system-ui,sans-serif;padding:18px;overflow:hidden}',
 '.binah-toast .box{background:#101828;color:#F7F4EE;border:2px solid #C9A44C;border-radius:28px;padding:28px;text-align:center;max-width:440px;width:100%;animation:binahPop .35s ease;box-shadow:0 10px 0 rgba(0,0,0,.45)}',
@@ -186,7 +231,7 @@ setTimeout(function(){t.remove();},3600);}
 function claimChest(key){var s=load();if(s.chests[key]){guideToast('Este baú já foi aberto. Continue a jornada!');return;}
 var mod=modules().filter(function(m){return m.key===key;})[0];if(!mod)return;
 if(!mod.lessons.every(function(l){return isDone(s,l.p);})) {guideToast('Complete todas as fases deste módulo para abrir o baú.');return;}
-var before=stats(s);s.chests[key]=dkey(new Date());s.bonus+=CHEST_XP;
+var before=stats(s);s.chests[key]=dkey(new Date());s.bonus+=CHEST_XP;s.gems=(s.gems||0)+15;
 s.xpLog.push({at:Date.now(),xp:CHEST_XP});save(s);var after=render();
 beep('win',s.sound);celebrate(before,after,{t:'Baú do módulo'},CHEST_XP,'Baú aberto!');}
 function render(){var s=load(),st=stats(s);
@@ -215,7 +260,7 @@ el.innerHTML=st.ach.map(function(a){return '<div class="card'+(a.ok?' ok':'')+'"
 var hud=document.querySelector('.binah-hud');
 if(hud){hud.querySelector('.lv').textContent=st.level.cur.n;
 hud.querySelector('.hud-main').innerHTML=st.xp+' XP · '+esc(st.level.cur.name);
-hud.querySelector('.hud-sub').innerHTML=st.done+'/'+st.total+' fases · 🔥 '+st.streak+' · '+heartsHTML(st.hearts);
+hud.querySelector('.hud-sub').innerHTML=st.done+'/'+st.total+' · 🔥 '+st.streak+' · 💎 '+st.gems+' · '+heartsHTML(st.hearts);
 hud.querySelector('.binah-xpbar i').style.width=st.level.pct+'%';
 hud.setAttribute('aria-label','Seu jogo: nível '+st.level.cur.n+', '+st.xp+' XP, sequência de '+st.streak+' dias, '+st.hearts+' corações. Abrir progresso');}
 document.querySelectorAll('[data-binah-guide]').forEach(function(el){
@@ -226,6 +271,22 @@ el.innerHTML=guideSVG(64)+'<div class="bubble">'+esc(msg)+'</div>';});
 renderPanels(s,st);
 return st;}
 function renderPanels(s,st){var host=document.querySelector('[data-binah-panels]');if(!host)return;
+
+var cal='';for(var ci=13;ci>=0;ci--){var cd=new Date();cd.setDate(cd.getDate()-ci);var ck=dkey(cd);
+var played=Object.keys(s.done).some(function(p){return s.done[p]===ck;})||(s.activity&&s.activity[ck]);
+cal+='<span title="'+ck+'" style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;margin:2px;background:'+(s.frozenDays&&s.frozenDays[ck]?'#7FB8F0':played?'#C9A44C':'rgba(247,244,238,.14)')+';color:#101828;font-size:11px;font-weight:700">'+cd.getDate()+'</span>';}
+var missions='<div class="binah-panel"><h3>🎯 Missões de hoje · 💎 '+st.gems+' gemas</h3>'
++'<p>Meta diária: <strong>'+st.todayXp+' / '+st.dailyGoal+' XP</strong> <button type="button" class="binah-sound" data-binah-goal>Trocar meta</button></p>'
++st.missions.map(function(m){return '<div class="binah-mistake"><strong>'+m.icon+' '+esc(m.name)+'</strong> <small>'+m.cur+'/'+m.goal+' · +'+m.xp+' XP · +'+m.gems+' 💎</small> '
++(m.claimed?'<small>Resgatada ✓</small>':m.complete?'<button type="button" class="binah-sound" data-binah-mission="'+m.id+'">Resgatar</button>':'<small>Em andamento</small>')+'</div>';}).join('')
++'<p>'+cal+'<br><small>Últimos 14 dias · dourado jogou · azul congelado</small></p>'
++'<p><button type="button" class="binah-sound" data-binah-buy="heart">♥ Recarregar corações · 10 💎</button> '
++'<button type="button" class="binah-sound" data-binah-buy="freeze">❄ Congelamento · 20 💎 ('+st.freezes+' guardado)</button> '
++'<button type="button" class="binah-sound" data-binah-freeze>Usar em ontem</button></p></div>';
+var srs='<div class="binah-panel"><h3>🧠 Revisão espaçada</h3>';
+if(!st.srsDue.length)srs+='<p>Nada para revisar agora. Conclua fases e a Bina agenda revisões em 1, 3, 7, 14 e 30 dias para você não esquecer.</p>';
+else srs+=st.srsDue.map(function(l){return '<div class="binah-mistake"><strong>'+esc(l.t)+'</strong> <a href="'+BASE+esc(l.p)+'">Rever fase</a> · <button type="button" class="binah-sound" data-binah-srs="'+esc(l.p)+'">Revisei · +2 💎</button></div>';}).join('');
+srs+='</div>';
 var lg=st.league;
 var league='<div class="binah-panel"><h3>'+lg.cur.icon+' Liga '+esc(lg.cur.name)+' · pessoal</h3>'
 +'<p>'+lg.weekly+' XP nos últimos 7 dias, só você, sem outros jogadores fingidos. '
@@ -236,12 +297,18 @@ var review='<div class="binah-panel"><h3>Revisão de erros</h3>';
 if(!open.length)review+='<p>Nenhum erro para revisar. Quando um quiz escapar, ele aparece aqui para você treinar de novo.</p>';
 else review+=open.map(function(m,i){return '<div class="binah-mistake"><strong>'+esc(m.q)+'</strong><p>Você respondeu: '+esc(m.chosen)+'<br>Resposta certa: <strong>'+esc(m.correct)+'</strong></p>'
 +'<a href="'+BASE+esc(m.lesson)+'">Rever a fase</a> · <button type="button" class="binah-sound" data-binah-review="'+i+'">Já revisei · +1 coração</button></div>';}).join('');
-review+='</div>';host.innerHTML=league+review;
+review+='</div>';host.innerHTML=missions+srs+league+review;
 host.querySelectorAll('[data-binah-review]').forEach(function(b){b.addEventListener('click',function(){
 var s2=load(),open2=s2.mistakes.filter(function(m){return !m.reviewed;});
 var target=open2[Number(b.getAttribute('data-binah-review'))];if(!target)return;
 target.reviewed=true;if(s2.hearts<MAX_HEARTS)s2.hearts++;save(s2);render();
-guideToast('Erro revisado. +1 coração de volta.');});});}
+guideToast('Erro revisado. +1 coração de volta.');});});
+host.querySelectorAll('[data-binah-mission]').forEach(function(b){b.addEventListener('click',function(){claimMission(b.getAttribute('data-binah-mission'));});});
+host.querySelectorAll('[data-binah-srs]').forEach(function(b){b.addEventListener('click',function(){reviewLesson(b.getAttribute('data-binah-srs'));});});
+host.querySelectorAll('[data-binah-buy]').forEach(function(b){b.addEventListener('click',function(){buyWithGems(b.getAttribute('data-binah-buy'));});});
+var fz=host.querySelector('[data-binah-freeze]');if(fz)fz.addEventListener('click',useFreeze);
+var gl=host.querySelector('[data-binah-goal]');if(gl)gl.addEventListener('click',function(){var s3=load();var opts=[10,20,40,60];var i=opts.indexOf(s3.dailyGoal||20);s3.dailyGoal=opts[(i+1)%opts.length];save(s3);render();guideToast('Meta diária: '+s3.dailyGoal+' XP.');});
+}
 function celebrate(before,after,lesson,gained,title){
 var newAch=after.ach.filter(function(a,i){return a.ok&&!before.ach[i].ok;});
 var leveled=after.level.cur.n>before.level.cur.n;
@@ -265,6 +332,48 @@ wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});
 var f=wrap.querySelector('a,button');if(f)f.focus();}
 function setupQuiz(lesson){var form=document.getElementById('quizForm');if(!form)return;
+var idx=LESSONS.indexOf(lesson),mode=idx%4; // 0 escolha · 1 verdadeiro/falso · 2 escuta · 3 completar
+var card=form.closest('.quiz-card'),h2=card?card.querySelector('h2'):null;
+var correctVal0=form.getAttribute('data-correct');
+var textOf=function(o){return o.textContent.replace(/\s+/g,' ').trim();};
+var opts0=Array.prototype.slice.call(form.querySelectorAll('.option'));
+var correctOpt=opts0.filter(function(o){var i=o.querySelector('input');return i&&i.value===correctVal0;})[0];
+if(mode===1&&h2&&correctOpt&&opts0.length>1){
+var wrongs=opts0.filter(function(o){return o!==correctOpt;});
+var showCorrect=(idx%2===0);
+var statement=showCorrect?correctOpt:wrongs[idx%wrongs.length];
+var originalQ=h2.textContent.replace(/\s+/g,' ').trim();
+h2.textContent='Verdadeiro ou falso: para “'+originalQ+'”, a resposta é “'+textOf(statement)+'”.';
+opts0.forEach(function(o){o.remove();});
+[['vf-v','Verdadeiro'],['vf-f','Falso']].forEach(function(pair){
+var lab=document.createElement('label');lab.className='option';
+lab.innerHTML='<input type="radio" name="quiz" value="'+pair[0]+'"> '+pair[1];
+form.insertBefore(lab,form.querySelector('button'));});
+form.setAttribute('data-correct',showCorrect?'vf-v':'vf-f');
+form.setAttribute('data-success','✓ Correto! A resposta certa da pergunta é: '+textOf(correctOpt)+'.');}
+var opts=Array.prototype.slice.call(form.querySelectorAll('.option'));
+opts.sort(function(){return Math.random()-.5;});
+var submitBtn=form.querySelector('button[type="submit"],button');
+opts.forEach(function(o){form.insertBefore(o,submitBtn);});
+var badge=document.createElement('p');badge.className='binah-quiz-mode';
+badge.textContent=mode===1?'⚖️ Desafio verdadeiro ou falso':mode===2?'🎧 Desafio de escuta: ouça e escolha':mode===3?'🧩 Complete a resposta: toque na opção que falta':'🎯 Desafio de escolha';
+form.parentNode.insertBefore(badge,form);
+if(mode===3){form.classList.add('binah-complete');
+var blank=document.createElement('p');blank.className='binah-blank-line';
+blank.innerHTML='A resposta é <span class="binah-blank" aria-live="polite">____________</span> .';
+form.insertBefore(blank,form.firstChild);
+opts.forEach(function(o){var inp=o.querySelector('input');if(!inp)return;
+inp.addEventListener('change',function(){var b=blank.querySelector('.binah-blank');
+if(b)b.textContent=textOf(o);});});}
+if(mode===2&&'speechSynthesis' in window){
+var listen=document.createElement('button');listen.type='button';listen.className='binah-listen';
+listen.textContent='▶ Ouvir a pergunta';listen.setAttribute('aria-label','Ouvir a pergunta e as opções em voz alta');
+listen.addEventListener('click',function(){try{window.speechSynthesis.cancel();
+var parts=[h2?h2.textContent.replace(/\s+/g,' ').trim():''];
+opts.forEach(function(o,i){parts.push('Opção '+(i+1)+': '+textOf(o));});
+var u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='pt-BR';u.rate=.95;
+window.speechSynthesis.speak(u);}catch(e){}});
+form.parentNode.insertBefore(listen,form);}
 var result=document.getElementById('quizResult');
 form.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();
 var chosen=form.querySelector('input[name="quiz"]:checked');
@@ -279,7 +388,7 @@ var rec=s.quiz[lesson.p]||{attempts:0,correct:false,firstTry:false};
 if(chosen.value===correctVal){
 chosen.closest('label').classList.add('right');
 var first=!rec.correct;rec.attempts++;rec.correctAttempts=(rec.correctAttempts||0)+1;if(rec.attempts===1)rec.firstTry=true;rec.correct=true;s.quiz[lesson.p]=rec;
-var gained=0;if(first){gained=QUIZ_XP;s.bonus+=QUIZ_XP;s.xpLog.push({at:Date.now(),xp:QUIZ_XP});}
+var gained=0;if(first){gained=QUIZ_XP;s.bonus+=QUIZ_XP;s.gems=(s.gems||0)+2;s.xpLog.push({at:Date.now(),xp:QUIZ_XP});}
 s.mistakes.forEach(function(m){if(m.lesson===lesson.p)m.reviewed=true;});
 save(s);beep('good',s.sound);render();
 if(result)result.innerHTML='<div class="binah-feedback good">'+guideSVG(48)+'<div><strong>Isso aí! Resposta certa.</strong><br>'
@@ -335,7 +444,7 @@ var mh=document.querySelector('[data-binah-mission-hearts]');
 if(mh)mh.innerHTML=heartsHTML(load().hearts);}
 btn.addEventListener('click',function(){var s=load(),before=stats(s);
 if(isDone(s,lesson.p)){delete s.done[lesson.p];save(s);sync();return;}
-s.done[lesson.p]=dkey(new Date());s.xpLog.push({at:Date.now(),xp:XP});save(s);
+s.done[lesson.p]=dkey(new Date());s.xpLog.push({at:Date.now(),xp:XP});s.gems=(s.gems||0)+5;var tA=dkey(new Date());s.activity[tA]=s.activity[tA]||{};s.activity[tA].lessons=(s.activity[tA].lessons||0)+1;if(!s.srs[lesson.p]){var dd=new Date();dd.setDate(dd.getDate()+1);s.srs[lesson.p]={stage:0,reviews:0,due:dkey(dd)};}save(s);
 var after=render();sync();beep('win',s.sound);celebrate(before,after,lesson,XP,'Fase concluída!');});
 bar.appendChild(label);bar.appendChild(btn);document.body.appendChild(bar);sync();});
 window.BinahGame={stats:function(){return stats(load());},lessons:LESSONS};
