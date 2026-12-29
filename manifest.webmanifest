@@ -1,0 +1,79 @@
+{
+    "background_color": "#0D1B2A",
+    "categories": [
+        "education",
+        "books"
+    ],
+    "description": "Aprenda Juda\u00edsmo de forma estruturada atrav\u00e9s de trilhas, biblioteca e uma jornada de aprendizado clara. Progresso salvo neste aparelho, sem conta.",
+    "dir": "ltr",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "assets/icons/icon-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "assets/icons/icon-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "assets/icons/icon-maskable-512.png",
+            "type": "image/png"
+        }
+    ],
+    "id": "./index.html",
+    "lang": "pt-BR",
+    "name": "Binah \u2014 Da curiosidade ao entendimento",
+    "orientation": "portrait",
+    "scope": "./",
+    "short_name": "Binah",
+    "shortcuts": [
+        {
+            "description": "Ver seu progresso e a pr\u00f3xima fase",
+            "icons": [
+                {
+                    "sizes": "192x192",
+                    "src": "assets/icons/icon-192.png",
+                    "type": "image/png"
+                }
+            ],
+            "name": "Continuar jornada",
+            "short_name": "Continuar",
+            "url": "./roots/painel/dashboard.html"
+        },
+        {
+            "description": "Explorar as trilhas de estudo",
+            "icons": [
+                {
+                    "sizes": "192x192",
+                    "src": "assets/icons/icon-192.png",
+                    "type": "image/png"
+                }
+            ],
+            "name": "Trilhas",
+            "short_name": "Trilhas",
+            "url": "./roots/trilhas/trilhas.html"
+        },
+        {
+            "description": "Consultar artigos e gloss\u00e1rio",
+            "icons": [
+                {
+                    "sizes": "192x192",
+                    "src": "assets/icons/icon-192.png",
+                    "type": "image/png"
+                }
+            ],
+            "name": "Biblioteca",
+            "short_name": "Biblioteca",
+            "url": "./roots/biblioteca/biblioteca.html"
+        }
+    ],
+    "start_url": "./index.html?source=pwa",
+    "theme_color": "#0D1B2A"
+}

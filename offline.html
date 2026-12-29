@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1B2A">
+<title>Binah — Você está offline</title>
+<meta name="description" content="A Binah continua com você: páginas já visitadas e seu progresso ficam salvos neste aparelho.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#0D1B2A;color:#F7F4EE;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:540px;text-align:center}
+.mark{width:88px;height:88px;margin:0 auto 20px;border:2px solid #C9A44C;border-radius:50%;display:grid;place-items:center;font-size:46px;color:#E8CF8F;font-family:Georgia,serif}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 12px}
+p{color:#CFC7B4;margin:0 auto 16px;max-width:46ch}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:16px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+a{background:#C9A44C;color:#101828;box-shadow:0 5px 0 #8A6D2B}
+button{background:transparent;color:#F7F4EE;border:2px solid rgba(247,244,238,.55)}
+a:focus-visible,button:focus-visible{outline:3px solid #E8CF8F;outline-offset:3px}
+small{display:block;margin-top:22px;color:#9AA3B2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="mark" aria-hidden="true">ב</div>
+<h1>Você está offline</h1>
+<p>Sem problema. As páginas da Binah que você já visitou continuam disponíveis neste aparelho, e seu progresso segue salvo aqui, sem conta.</p>
+<p>Quando a conexão voltar, é só continuar de onde parou.</p>
+<div class="actions">
+<a href="index.html">Voltar para a Binah</a>
+<button type="button" id="retry">Tentar de novo</button>
+</div>
+<small role="status" id="status">Aguardando conexão…</small>
+</main>
+<script>
+(function(){
+'use strict';
+var status=document.getElementById('status');
+function update(){status.textContent=navigator.onLine?'Conexão de volta. Você já pode continuar.':'Aguardando conexão…';}
+document.getElementById('retry').addEventListener('click',function(){location.reload();});
+window.addEventListener('online',update);
+window.addEventListener('offline',update);
+update();
+})();
+</script>
+</body>
+</html>

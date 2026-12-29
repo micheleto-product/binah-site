@@ -15,6 +15,16 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <meta name="description" content="Seu progresso na Binah: XP, nível, sequência, mapa da jornada e conquistas, salvos neste aparelho.">
+    <meta name="theme-color" content="#0D1B2A">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Binah">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../assets/binah-app.css">
 </head>
 
 <body>
@@ -88,6 +98,7 @@
       <span class="card-label">Conquistas</span><h2>Medalhas da jornada</h2>
       <div class="binah-ach" data-binah-achievements></div>
       <div data-binah-panels></div>
+      <div data-binah-app-settings></div>
     </div></section>
     
     <!-- FOOTER -->
@@ -116,6 +127,7 @@
     <script src="script/dashboard.js"></script>
 
     <script src="../../assets/binah-progress.js"></script>
+    <script src="../../assets/binah-app.js" defer></script>
 </body>
 
 </html>
