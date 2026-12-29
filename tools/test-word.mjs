@@ -16,5 +16,5 @@ for (let i = 0; i < 24; i++) seen.add(idx(new Date(2026, 11, 29 + i)));
 if (seen.size !== 24) throw new Error('rotação não cobre os 24 termos em 24 dias');
 if (idx(new Date(2026, 11, 29)) === idx(new Date(2026, 11, 30))) throw new Error('palavra não muda no dia seguinte');
 if (!html.includes('data-binah-word')) throw new Error('placeholder ausente na home');
-if (!sw.includes('binah-pwa-v9')) throw new Error('SW não subiu para v9');
+if (!sw.includes('binah-pwa-v10')) throw new Error('SW não subiu para v10');
 console.log('test-word OK: 24 termos únicos, rotação diária cobre tudo, home + SW v9');
