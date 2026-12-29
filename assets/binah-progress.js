@@ -9,6 +9,26 @@ var LEVELS=[{n:1,name:'Curioso',xp:0},{n:2,name:'Explorador',xp:100},{n:3,name:'
 var LEAGUES=[{name:'Bronze',xp:0,icon:'◆'},{name:'Prata',xp:100,icon:'◆'},{name:'Ouro',xp:250,icon:'◆'},{name:'Safira',xp:450,icon:'◆'},{name:'Rubi',xp:700,icon:'◆'}];
 var BASE='';var se=document.currentScript;
 if(se&&se.getAttribute('src')){var src=se.getAttribute('src');BASE=src.slice(0,src.indexOf('assets/binah-progress.js'));}
+/* Acessibilidade: preferências de leitura salvas neste aparelho
+   (chave binah-app-v1, editadas no cartão de preferências do
+   binah-app.js). Aplicadas aqui porque este script roda em todas
+   as páginas, inclusive nas 52 lições. */
+function a11yPrefs(){try{var a=(JSON.parse(localStorage.getItem('binah-app-v1'))||{}).accessibility||{};
+return{font:[100,112,125].indexOf(a.font)>=0?a.font:100,contrast:!!a.contrast,motion:!!a.motion};}catch(e){return{font:100,contrast:false,motion:false};}}
+function applyA11y(){var a=a11yPrefs(),root=document.documentElement;
+root.setAttribute('data-binah-font',String(a.font));
+root.setAttribute('data-binah-contrast',a.contrast?'1':'0');
+root.setAttribute('data-binah-motion',a.motion?'reduce':'auto');
+if(!document.getElementById('binah-a11y-style')){var st=document.createElement('style');st.id='binah-a11y-style';
+st.textContent=':focus-visible{outline:3px solid #E8CF8F!important;outline-offset:2px}'
++'html[data-binah-font="112"] body{zoom:1.12}html[data-binah-font="125"] body{zoom:1.25}'
++'html[data-binah-motion="reduce"] *,html[data-binah-motion="reduce"] *::before,html[data-binah-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'
++'html[data-binah-contrast="1"] body{background:#000!important;color:#fff!important}'
++'html[data-binah-contrast="1"] :where(p,li,small,span,strong,h1,h2,h3,h4,h5,h6,td,th,label){color:#fff!important}'
++'html[data-binah-contrast="1"] a{color:#FFD75E!important;text-decoration:underline}'
++'html[data-binah-contrast="1"] button,html[data-binah-contrast="1"] input{outline:2px solid #FFD75E}';
+(document.head||root).appendChild(st);}}
+applyA11y();
 function pad(n){return String(n).padStart(2,'0');}
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function fresh(done){return{done:done||{},bonus:0,hearts:MAX_HEARTS,heartsAt:Date.now(),chests:{},mistakes:[],quiz:{},sound:true,xpLog:[],gems:0,missions:{},srs:{},freezes:0,frozenDays:{},dailyGoal:20,activity:{}};}
@@ -533,5 +553,5 @@ if(isDone(s,lesson.p)){delete s.done[lesson.p];save(s);sync();return;}
 s.done[lesson.p]=dkey(new Date());s.xpLog.push({at:Date.now(),xp:XP});s.gems=(s.gems||0)+5;var tA=dkey(new Date());s.activity[tA]=s.activity[tA]||{};s.activity[tA].lessons=(s.activity[tA].lessons||0)+1;if(!s.srs[lesson.p]){var dd=new Date();dd.setDate(dd.getDate()+1);s.srs[lesson.p]={stage:0,reviews:0,due:dkey(dd)};}save(s);
 var after=render();sync();beep('win',s.sound);celebrate(before,after,lesson,XP,'Fase concluída!');});
 bar.appendChild(label);bar.appendChild(btn);document.body.appendChild(bar);sync();});
-window.BinahGame={stats:function(){return stats(load());},lessons:LESSONS};
+window.BinahGame={stats:function(){return stats(load());},lessons:LESSONS,applyA11y:applyA11y};
 })();

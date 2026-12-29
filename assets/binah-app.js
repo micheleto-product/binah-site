@@ -57,7 +57,8 @@
     return {
       onboarding: { done: false, skipped: false, goal: '', level: '', completedAt: '' },
       reminder: { enabled: false, time: DEFAULT_REMINDER_TIME, lastShownDate: '' },
-      install: { dismissedAt: 0 }
+      install: { dismissedAt: 0 },
+      accessibility: { font: 100, contrast: false, motion: false }
     };
   }
   function loadPrefs() {
@@ -68,6 +69,7 @@
         if (raw.onboarding) prefs.onboarding = Object.assign(prefs.onboarding, raw.onboarding);
         if (raw.reminder) prefs.reminder = Object.assign(prefs.reminder, raw.reminder);
         if (raw.install) prefs.install = Object.assign(prefs.install, raw.install);
+        if (raw.accessibility) prefs.accessibility = Object.assign(prefs.accessibility, raw.accessibility);
       }
     } catch (e) { /* localStorage indisponível: segue com padrões em memória */ }
     if (!validTime(prefs.reminder.time)) prefs.reminder.time = DEFAULT_REMINDER_TIME;
@@ -690,6 +692,10 @@
     if (isStandalone()) parts.push('App instalado neste aparelho.');
     return parts.join(' ');
   }
+  function applyA11yNow() {
+    if (window.BinahGame && window.BinahGame.applyA11y) window.BinahGame.applyA11y();
+  }
+
   function renderSettings() {
     var hosts = document.querySelectorAll('[data-binah-app-settings]');
     if (!hosts.length) return;
@@ -747,10 +753,48 @@
         actions.appendChild(install);
       }
 
+      var a11yTitle = document.createElement('h3');
+      a11yTitle.textContent = 'Acessibilidade e leitura';
+      var a11yNote = document.createElement('p');
+      a11yNote.textContent = 'Vale para todas as páginas e lições, salvo só neste aparelho.';
+      var a11yActions = document.createElement('div');
+      a11yActions.className = 'binah-app-settings-actions';
+      a11yActions.setAttribute('role', 'group');
+      a11yActions.setAttribute('aria-label', 'Tamanho do texto');
+      [100, 112, 125].forEach(function (size) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'binah-app-btn small' + (prefs.accessibility.font === size ? '' : ' ghost');
+        b.textContent = size === 100 ? 'Texto normal' : 'Texto ' + size + '%';
+        b.setAttribute('aria-pressed', prefs.accessibility.font === size ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          prefs.accessibility.font = size; savePrefs(); applyA11yNow(); renderSettings();
+          announce('Tamanho do texto: ' + size + '%.');
+        });
+        a11yActions.appendChild(b);
+      });
+      [['contrast', 'Contraste alto'], ['motion', 'Reduzir movimento']].forEach(function (pair) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var on = !!prefs.accessibility[pair[0]];
+        b.className = 'binah-app-btn small' + (on ? '' : ' ghost');
+        b.textContent = pair[1] + (on ? ': ligado' : ': desligado');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          prefs.accessibility[pair[0]] = !prefs.accessibility[pair[0]];
+          savePrefs(); applyA11yNow(); renderSettings();
+          announce(pair[1] + (prefs.accessibility[pair[0]] ? ' ligado.' : ' desligado.'));
+        });
+        a11yActions.appendChild(b);
+      });
+
       card.appendChild(title);
       card.appendChild(summary);
       card.appendChild(note);
       card.appendChild(actions);
+      card.appendChild(a11yTitle);
+      card.appendChild(a11yNote);
+      card.appendChild(a11yActions);
       host.appendChild(card);
     });
   }
