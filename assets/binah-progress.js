@@ -7,6 +7,8 @@ var XP=20,QUIZ_XP=5,CHEST_XP=30,MAX_HEARTS=5,REGEN_MS=30*60*1000;
 var KEY='binah-progress-v4',OLD3='binah-progress-v3',OLD2='binah-progress-v2',OLD1='binah-progress-v1';
 var LEVELS=[{n:1,name:'Curioso',xp:0},{n:2,name:'Explorador',xp:100},{n:3,name:'Estudante',xp:260},{n:4,name:'Leitor',xp:460},{n:5,name:'Conhecedor',xp:700},{n:6,name:'Sábio em formação',xp:1040}];
 var LEAGUES=[{name:'Bronze',xp:0,icon:'◆'},{name:'Prata',xp:100,icon:'◆'},{name:'Ouro',xp:250,icon:'◆'},{name:'Safira',xp:450,icon:'◆'},{name:'Rubi',xp:700,icon:'◆'}];
+/* Glossário único: alimenta o quiz de pares e a palavra do dia. */
+var WORDS=[['Shabat','descanso semanal, de sexta ao pôr do sol até sábado'],['Torá','os cinco livros de Moisés'],['Tanach','a Bíblia hebraica'],['Talmud','comentários e debates dos sábios'],['Kashrut','leis alimentares judaicas'],['Tefilá','oração'],['Chanucá','festa das luzes, de oito noites'],['Pessach','festa da liberdade, a saída do Egito'],['Sucot','festa das cabanas'],['Purim','festa do livro de Ester'],['Rosh Hashaná','ano novo judaico'],['Yom Kipur','dia do perdão e do jejum'],['Shavuot','entrega da Torá no monte Sinai'],['Alef-Bet','alfabeto hebraico'],['Bereshit','Gênesis, primeiro livro da Torá'],['Shemot','Êxodo, segundo livro da Torá'],['Vayikra','Levítico, terceiro livro da Torá'],['Bamidbar','Números, quarto livro da Torá'],['Devarim','Deuteronômio, quinto livro da Torá'],['Menorá','candelabro de sete braços'],['Sinagoga','casa de oração e estudo'],['Rabino','mestre e guia da comunidade'],['Mezuzá','pergaminho com versos afixado na porta'],['Talit','manto de oração com franjas']];
 var BASE='';var se=document.currentScript;
 if(se&&se.getAttribute('src')){var src=se.getAttribute('src');BASE=src.slice(0,src.indexOf('assets/binah-progress.js'));}
 /* Acessibilidade: preferências de leitura salvas neste aparelho
@@ -164,6 +166,12 @@ var CSS=[
 '.binah-guide-card .bubble{background:#F7F4EE;color:#101828;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.45;position:relative}',
 '.binah-guide-card .bubble:before{content:"";position:absolute;left:-8px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:#F7F4EE}',
 '.binah-guide{flex:0 0 auto;animation:binahBounce 2.4s ease-in-out infinite}',
+'.binah-word{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(201,164,76,.16),rgba(16,24,40,.94));border:2px dashed rgba(201,164,76,.65);border-radius:22px;padding:14px 18px;color:#F7F4EE;font-family:Inter,sans-serif;max-width:560px;margin:14px auto;text-align:left}',
+'.binah-word small{display:block;color:#E8CF8F;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}',
+'.binah-word strong{font-family:"Space Grotesk",sans-serif;font-size:24px;color:#F7F4EE}',
+'.binah-word p{margin:2px 0 0;color:#CFC7B4;font-size:14px;line-height:1.45}',
+'.binah-word .acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}',
+'.binah-word a{color:#E8CF8F;font-size:13px;font-weight:700}',
 '.binah-ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-family:Inter,system-ui,sans-serif}',
 '.binah-ach .card{border:2px solid rgba(201,164,76,.35);border-radius:20px;padding:16px;background:rgba(16,24,40,.92);color:#F7F4EE;opacity:.55;filter:grayscale(.6);box-shadow:0 5px 0 rgba(0,0,0,.35)}',
 '.binah-ach .card.ok{opacity:1;filter:none;border-color:#C9A44C}',
@@ -303,6 +311,14 @@ var msg=st.done===0?'Oi! Eu sou a Bina, sua guia. Toque em COMEÇAR e jogue sua 
 st.next?'Você está no nível '+st.level.cur.n+'. Sua próxima fase é '+st.next.t+'. Vamos?':
 'Jornada completa! Você concluiu todas as fases. Que tal revisar seus erros?';
 el.innerHTML=guideSVG(64)+'<div class="bubble">'+esc(msg)+'</div>';});
+document.querySelectorAll('[data-binah-word]').forEach(function(el){
+var now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+var w=WORDS[((day%WORDS.length)+WORDS.length)%WORDS.length];
+el.innerHTML='<div><small>✦ Palavra do dia</small><strong>'+esc(w[0])+'</strong><p>'+esc(w[1])+'. Amanhã tem outra: volte para colecionar o vocabulário.</p></div>'
++'<div class="acts"><button type="button" class="binah-sound" data-binah-word-say aria-label="Ouvir a pronúncia de '+esc(w[0])+'">🔊 Ouvir</button>'
++'<a href="'+BASE+'roots/biblioteca/biblioteca.html">Ver glossário</a></div>';
+var btn=el.querySelector('[data-binah-word-say]');
+if(btn)btn.addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(w[0]);u.lang='pt-BR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});});
 renderPanels(s,st);
 return st;}
 function renderPanels(s,st){var host=document.querySelector('[data-binah-panels]');if(!host)return;
@@ -443,7 +459,7 @@ c.addEventListener('click',function(){if(picked.length<words.length){picked.push
 chips.appendChild(c);});
 sync();}}
 if(mode===5){
-var PAIRS=[['Shabat','descanso semanal, de sexta ao pôr do sol até sábado'],['Torá','os cinco livros de Moisés'],['Tanach','a Bíblia hebraica'],['Talmud','comentários e debates dos sábios'],['Kashrut','leis alimentares judaicas'],['Tefilá','oração'],['Chanucá','festa das luzes, de oito noites'],['Pessach','festa da liberdade, a saída do Egito'],['Sucot','festa das cabanas'],['Purim','festa do livro de Ester'],['Rosh Hashaná','ano novo judaico'],['Yom Kipur','dia do perdão e do jejum'],['Shavuot','entrega da Torá no monte Sinai'],['Alef-Bet','alfabeto hebraico'],['Bereshit','Gênesis, primeiro livro da Torá'],['Shemot','Êxodo, segundo livro da Torá'],['Vayikra','Levítico, terceiro livro da Torá'],['Bamidbar','Números, quarto livro da Torá'],['Devarim','Deuteronômio, quinto livro da Torá'],['Menorá','candelabro de sete braços'],['Sinagoga','casa de oração e estudo'],['Rabino','mestre e guia da comunidade'],['Mezuzá','pergaminho com versos afixado na porta'],['Talit','manto de oração com franjas']];
+var PAIRS=WORDS;
 var start=(idx*3)%PAIRS.length,pickedPairs=[0,1,2].map(function(i){return PAIRS[(start+i)%PAIRS.length];});
 opts.forEach(function(o){o.style.display='none';});
 var hint=document.createElement('p');hint.className='binah-blank-line';

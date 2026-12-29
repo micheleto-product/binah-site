@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 const src = readFileSync('assets/binah-progress.js', 'utf8');
 const errors = [];
 if (!src.includes('mode=idx%6')) errors.push('modo não é idx%6');
-const pairsBlock = (src.match(/var PAIRS=\[(.*?)\];/s) || [])[1];
-if (!pairsBlock) errors.push('PAIRS não encontrado');
+const pairsBlock = (src.match(/var WORDS=\[(.*?)\];/s) || [])[1]; // PAIRS=WORDS (glossário único)
+if (!pairsBlock) errors.push('WORDS não encontrado');
+if (!src.includes('var PAIRS=WORDS;')) errors.push('PAIRS não reusa WORDS');
 const pairs = [...(pairsBlock || '').matchAll(/\['([^']+)','([^']+)'\]/g)].map(m => [m[1], m[2]]);
 if (pairs.length < 21) errors.push(`glossário curto demais: ${pairs.length} pares`);
 const terms = new Set(pairs.map(p => p[0])), meanings = new Set(pairs.map(p => p[1]));

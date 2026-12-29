@@ -1,0 +1,20 @@
+// Palavra do dia: glossário único, rotação diária determinística e placeholder na home.
+import { readFileSync } from 'node:fs';
+const js = readFileSync(new URL('../assets/binah-progress.js', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const sw = readFileSync(new URL('../service-worker.js', import.meta.url), 'utf8');
+const m = js.match(/var WORDS=(\[.*?\]);/s);
+if (!m) throw new Error('WORDS não encontrado');
+const WORDS = eval(m[1]);
+if (WORDS.length !== 24) throw new Error('esperava 24 termos, veio ' + WORDS.length);
+if (new Set(WORDS.map(w => w[0])).size !== 24) throw new Error('termo duplicado no glossário');
+if (!WORDS.every(w => w[0] && w[1] && w[1].length > 3)) throw new Error('termo sem significado');
+if (!js.includes('var PAIRS=WORDS;')) throw new Error('quiz de pares não reusa o glossário');
+const idx = d => ((Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % 24) + 24) % 24;
+const seen = new Set();
+for (let i = 0; i < 24; i++) seen.add(idx(new Date(2026, 11, 29 + i)));
+if (seen.size !== 24) throw new Error('rotação não cobre os 24 termos em 24 dias');
+if (idx(new Date(2026, 11, 29)) === idx(new Date(2026, 11, 30))) throw new Error('palavra não muda no dia seguinte');
+if (!html.includes('data-binah-word')) throw new Error('placeholder ausente na home');
+if (!sw.includes('binah-pwa-v9')) throw new Error('SW não subiu para v9');
+console.log('test-word OK: 24 termos únicos, rotação diária cobre tudo, home + SW v9');

@@ -1,13 +1,15 @@
 /* Binah app: PWA instalável, onboarding de primeira visita e lembretes
    locais opt-in. Tudo neste aparelho (localStorage), sem conta e sem
-   servidor. Não lê nem escreve a chave de progresso do jogo
-   (binah-progress-v3), só consulta se houve estudo hoje para não
-   incomodar com lembrete à toa. Complementa assets/binah-progress.js. */
+   servidor. Consulta a chave de progresso do jogo
+   (binah-progress-v4, com reserva para a v3) para não incomodar com
+   lembrete à toa e para exportar/importar backup do progresso.
+   Complementa assets/binah-progress.js. */
 (function () {
   'use strict';
 
   var PREFS_KEY = 'binah-app-v1';
-  var PROGRESS_KEY = 'binah-progress-v3';
+  var PROGRESS_KEY = 'binah-progress-v4';
+  var PROGRESS_KEY_OLD = 'binah-progress-v3';
   var INSTALL_DISMISS_DAYS = 14;
   var DEFAULT_REMINDER_TIME = '19:00';
 
@@ -80,15 +82,130 @@
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* sem persistência */ }
   }
 
-  function studiedToday() {
+  function readProgress() {
     try {
-      var progress = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-      if (!progress || !progress.done) return false;
-      var today = todayKey();
-      return Object.keys(progress.done).some(function (path) { return progress.done[path] === today; });
+      var current = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (current && current.done) return current;
+      var old = JSON.parse(localStorage.getItem(PROGRESS_KEY_OLD));
+      return old && old.done ? old : null;
     } catch (e) {
-      return false;
+      return null;
     }
+  }
+  function studiedToday() {
+    var progress = readProgress();
+    if (!progress) return false;
+    var today = todayKey();
+    if (progress.activity && progress.activity[today]) return true;
+    return Object.keys(progress.done).some(function (path) { return progress.done[path] === today; });
+  }
+
+  /* ---------------- Backup do progresso ----------------
+     Sem conta e sem servidor: o backup é um arquivo JSON que a pessoa
+     guarda onde quiser e importa em outro aparelho. A importação só
+     aceita o formato da Binah, valida campo a campo e nunca executa
+     nada do arquivo. */
+  function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function safeKey(k) { return k !== '__proto__' && k !== 'constructor' && k !== 'prototype'; }
+  function clampNum(v, min, max, fallback) {
+    var n = Number(v);
+    return isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  }
+  function cleanMap(v, valueOk, maxEntries) {
+    var out = {};
+    if (!isPlainObject(v)) return out;
+    Object.keys(v).slice(0, maxEntries).forEach(function (k) {
+      if (safeKey(k) && k.length <= 300 && valueOk(v[k])) out[k] = v[k];
+    });
+    return out;
+  }
+  function sanitizeProgress(raw) {
+    if (!isPlainObject(raw) || !isPlainObject(raw.done)) return null;
+    var dateOk = function (v) { return v === null || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)); };
+    var anyObj = function (v) { return isPlainObject(v) || v === true; };
+    return {
+      done: cleanMap(raw.done, dateOk, 200),
+      bonus: clampNum(raw.bonus, 0, 100000, 0),
+      hearts: clampNum(raw.hearts, 0, 5, 5),
+      heartsAt: clampNum(raw.heartsAt, 0, 4102444800000, Date.now()),
+      chests: cleanMap(raw.chests, function (v) { return !!v; }, 100),
+      mistakes: Array.isArray(raw.mistakes) ? raw.mistakes.filter(isPlainObject).slice(0, 200) : [],
+      quiz: cleanMap(raw.quiz, isPlainObject, 200),
+      sound: raw.sound !== false,
+      xpLog: Array.isArray(raw.xpLog) ? raw.xpLog.filter(function (e) {
+        return isPlainObject(e) && isFinite(Number(e.at)) && isFinite(Number(e.xp));
+      }).slice(0, 1000) : [],
+      gems: clampNum(raw.gems, 0, 100000, 0),
+      missions: cleanMap(raw.missions, function (v) { return !!v; }, 400),
+      srs: cleanMap(raw.srs, isPlainObject, 200),
+      freezes: clampNum(raw.freezes, 0, 100, 0),
+      frozenDays: cleanMap(raw.frozenDays, function (v) { return !!v; }, 400),
+      dailyGoal: clampNum(raw.dailyGoal, 5, 200, 20),
+      activity: cleanMap(raw.activity, anyObj, 400)
+    };
+  }
+  function buildBackup() {
+    return {
+      app: 'binah',
+      backupVersion: 1,
+      exportedAt: new Date().toISOString(),
+      progress: sanitizeProgress(readProgress() || { done: {} }),
+      preferences: JSON.parse(JSON.stringify(prefs))
+    };
+  }
+  function parseBackup(text) {
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { return null; }
+    if (!isPlainObject(raw) || raw.app !== 'binah' || raw.backupVersion !== 1) return null;
+    var progress = sanitizeProgress(raw.progress);
+    if (!progress) return null;
+    return { progress: progress, preferences: isPlainObject(raw.preferences) ? raw.preferences : null };
+  }
+  function exportBackup() {
+    var backup = buildBackup();
+    var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'binah-backup-' + todayKey() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    var phases = Object.keys(backup.progress.done).length;
+    toast('Backup baixado com ' + phases + (phases === 1 ? ' fase' : ' fases') +
+      '. Guarde o arquivo: com ele você restaura sua jornada em outro aparelho.');
+    announce('Backup do progresso baixado.');
+  }
+  function importBackupFile(file) {
+    if (!file) return;
+    if (file.size > 1024 * 1024) { toast('Esse arquivo é grande demais para ser um backup da Binah.'); return; }
+    file.text().then(function (text) {
+      var parsed = parseBackup(text);
+      if (!parsed) { toast('Arquivo não reconhecido. Escolha um backup exportado pela Binah.'); return; }
+      var phases = Object.keys(parsed.progress.done).length;
+      var ok = window.confirm('Restaurar backup com ' + phases + (phases === 1 ? ' fase concluída' : ' fases concluídas') +
+        '? Isso substitui o progresso atual deste aparelho.');
+      if (!ok) return;
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(parsed.progress));
+        if (parsed.preferences) {
+          var merged = defaultPrefs();
+          ['onboarding', 'reminder', 'install', 'accessibility'].forEach(function (k) {
+            if (isPlainObject(parsed.preferences[k])) Object.assign(merged[k], parsed.preferences[k]);
+          });
+          if (!validTime(merged.reminder.time)) merged.reminder.time = DEFAULT_REMINDER_TIME;
+          prefs = merged;
+          savePrefs();
+        }
+      } catch (e) {
+        toast('Não foi possível salvar neste aparelho. Tente de novo.');
+        return;
+      }
+      toast('Progresso restaurado! Recarregando sua jornada...');
+      announce('Progresso restaurado.');
+      window.setTimeout(function () { window.location.reload(); }, 700);
+    }).catch(function () { toast('Não consegui ler esse arquivo. Tente de novo.'); });
   }
 
   /* ---------------- Avisos acessíveis ---------------- */
@@ -788,10 +905,43 @@
         a11yActions.appendChild(b);
       });
 
+      var backupTitle = document.createElement('h3');
+      backupTitle.textContent = 'Backup do progresso';
+      var backupNote = document.createElement('p');
+      backupNote.textContent = 'Baixe um arquivo com sua jornada e guarde onde quiser. ' +
+        'Se trocar de aparelho ou limpar o navegador, importe o arquivo e continue de onde parou.';
+      var backupActions = document.createElement('div');
+      backupActions.className = 'binah-app-settings-actions';
+      var exportButton = document.createElement('button');
+      exportButton.type = 'button';
+      exportButton.className = 'binah-app-btn small';
+      exportButton.textContent = 'Baixar backup';
+      exportButton.addEventListener('click', exportBackup);
+      backupActions.appendChild(exportButton);
+      var importButton = document.createElement('button');
+      importButton.type = 'button';
+      importButton.className = 'binah-app-btn small ghost';
+      importButton.textContent = 'Restaurar backup';
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'application/json,.json';
+      fileInput.hidden = true;
+      fileInput.setAttribute('aria-label', 'Escolher arquivo de backup da Binah');
+      fileInput.addEventListener('change', function () {
+        importBackupFile(fileInput.files && fileInput.files[0]);
+        fileInput.value = '';
+      });
+      importButton.addEventListener('click', function () { fileInput.click(); });
+      backupActions.appendChild(importButton);
+      backupActions.appendChild(fileInput);
+
       card.appendChild(title);
       card.appendChild(summary);
       card.appendChild(note);
       card.appendChild(actions);
+      card.appendChild(backupTitle);
+      card.appendChild(backupNote);
+      card.appendChild(backupActions);
       card.appendChild(a11yTitle);
       card.appendChild(a11yNote);
       card.appendChild(a11yActions);
@@ -845,6 +995,9 @@
     getPreferences: function () { return JSON.parse(JSON.stringify(prefs)); },
     openOnboarding: openOnboarding,
     promptInstall: promptInstall,
+    buildBackup: buildBackup,
+    parseBackup: parseBackup,
+    studiedToday: studiedToday,
     enableReminder: enableReminder,
     disableReminder: disableReminder,
     isStandalone: isStandalone

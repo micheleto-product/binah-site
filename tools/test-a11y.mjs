@@ -35,6 +35,6 @@ else {
 }
 for (const needle of ['accessibility: { font: 100', 'Acessibilidade e leitura', 'aria-pressed', 'applyA11yNow'])
   if (!app.includes(needle)) errors.push('binah-app.js sem: ' + needle);
-if (!sw.includes('binah-pwa-v7')) errors.push('service worker não subiu para v7');
+if (!/binah-pwa-v(7|[89]|\d{2,})/.test(sw)) errors.push('service worker abaixo de v7');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('OK: acessibilidade valida, aplica e tem botões (fonte 100/112/125, contraste, movimento).');
