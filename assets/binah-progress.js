@@ -2,7 +2,9 @@
 (function(){
 'use strict';
 var LESSONS=[{"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/o-que-e-judaismo.html", "t": "O que é Judaísmo", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/quem-sao-os-judeus.html", "t": "Quem são os Judeus", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/historia-do-povo-judeu.html", "t": "História do Povo Judeu", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-01/roots/correntes-do-judaismo.html", "t": "Correntes do Judaísmo", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/tora.html", "t": "Torá", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/tanach.html", "t": "Tanach", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/talmud.html", "t": "Talmud", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-02/roots/comentarios-judaicos.html", "t": "Comentários Judaicos", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/shabat/shabat.html", "t": "Shabat", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/tefila/tefila-oracoes.html", "t": "Tefilá (Orações)", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/kashrut/kashrut.html", "t": "Kashrut", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-03/roots/ciclo-da-vida-judaica/ciclo-da-vida-judaica.html", "t": "Ciclo da Vida Judaica", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/rosh-hashana/rosh-hashana.html", "t": "Rosh Hashaná", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/yom-kipur/yom-kipur.html", "t": "Yom Kipur", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/sucot/sucot.html", "t": "Sucot", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/chanuca/chanuca.html", "t": "Chanucá", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/purim/purim.html", "t": "Purim", "tr": "1"}, {"p": "roots/trilhas/roots/01.trilha/roots/modulo-04/roots/pessach/pessach.html", "t": "Pessach", "tr": "1"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/01-patriarcas/patriarcas.html", "t": "Patriarcas", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/02-exodo/exodo.html", "t": "Êxodo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/03-reino-de-israel/reino-de-israel.html", "t": "Reino de Israel", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-01/roots/04-primeiro-templo/primeiro-templo.html", "t": "Primeiro Templo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/destruicao-do-templo/destruicao-do-templo.html", "t": "Destruição do Templo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/periodo-helenistico/periodo-helenistico.html", "t": "Período Helenístico", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-02/roots/retorno-do-exilio/retorno-do-exilio.html", "t": "Retorno do Exílio", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/comunidade-judaicas/comunidades-judaicas.html", "t": "Comunidades Judaicas", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/expulsoes/expulsoes.html", "t": "Expulsões", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-03/idade-media/idade-media.html", "t": "Idade Média", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/criacao-de-israel/criacao-de-israel.html", "t": "Criação de Israel", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/holocausto/holocausto.html", "t": "Holocausto", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/israel-contemporaneo/israel-contemporaneo.html", "t": "Israel Contemporâneo", "tr": "2"}, {"p": "roots/trilhas/roots/02.trilha/roots/modulo-04/sionismo/sionismo.html", "t": "Sionismo", "tr": "2"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/como-estudar/como-estudar.html", "t": "Como Estudar", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/estrutura-da-tora/estrutura-da-tora.html", "t": "Estrutura da Torá", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-01/roots/o-que-e-a-tora/o-que-e-a-tora.html", "t": "O que é a Torá", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-02/roots/estudo-do-livro.html", "t": "Bereshit — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-03/roots/shemot-estudo-do-livro.html", "t": "Shemot — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-04/roots/vayikra-estudo-do-livro.html", "t": "Vayikra — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-05/roots/bamidbar-estudo-do-livro.html", "t": "Bamidbar — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/03.trilha/roots/modulo-06/roots/estudo-do-livro.html", "t": "Devarim — Estudo do Livro", "tr": "3"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/kipur/festas-yom-kipur.html", "t": "Yom Kipur — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/rosh-hashana/festas-rosh-hashana.html", "t": "Rosh Hashaná — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-01/roots/sucot/festas-sucot.html", "t": "Sucot — Festas Judaicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/chanuca/chanuca.html", "t": "Chanucá — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/lag-baromer/lag-baomer.html", "t": "Lag BaOmer — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-02/roots/purim/festas-purim.html", "t": "Purim — Festas Históricas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/pessach/biblicas-pessach.html", "t": "Pessach — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/shavuot/biblicas-shavuot.html", "t": "Shavuot — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/04.trilha/roots/modulo-03/roots/sucot/biblicas-sucot.html", "t": "Sucot — Festas Bíblicas", "tr": "4"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/escrita/escrita.html", "t": "Escrita — Alef-Bet", "tr": "5"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/letras/letras.html", "t": "Letras — Alef-Bet", "tr": "5"}, {"p": "roots/trilhas/roots/05.trilha/roots/modulo-01/roots/sons/sons.html", "t": "Sons — Alef-Bet", "tr": "5"}];
-var TRAILS={'01':'Introdução ao Judaísmo','02':'História Judaica','03':'Torá','04':'Festas Judaicas','05':'Hebraico Básico'};
+var TRAILS={'1':'Introdução ao Judaísmo','2':'História Judaica','3':'Torá','4':'Festas Judaicas','5':'Hebraico Básico'};
+/* LESSONS usa tr '1'..'5' e páginas antigas usam '01'..'05': normaliza sempre. */
+function trailId(tr){var n=parseInt(tr,10);return isNaN(n)?String(tr):String(n);}
 var XP=20,QUIZ_XP=5,CHEST_XP=30,MAX_HEARTS=5,REGEN_MS=30*60*1000;
 var KEY='binah-progress-v4',OLD3='binah-progress-v3',OLD2='binah-progress-v2',OLD1='binah-progress-v1';
 var LEVELS=[{n:1,name:'Curioso',xp:0},{n:2,name:'Explorador',xp:100},{n:3,name:'Estudante',xp:260},{n:4,name:'Leitor',xp:460},{n:5,name:'Conhecedor',xp:700},{n:6,name:'Sábio em formação',xp:1040}];
@@ -49,7 +51,7 @@ function streak(s){var days={};Object.keys(s.done).forEach(function(p){if(s.done
 var d=new Date();if(!days[dkey(d)])d.setDate(d.getDate()-1);var n=0;while(days[dkey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 function levelFor(xp){var cur=LEVELS[0],next=null;for(var i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i].xp)cur=LEVELS[i];else{next=LEVELS[i];break;}}
 return{cur:cur,next:next,pct:next?Math.round((xp-cur.xp)/(next.xp-cur.xp)*100):100};}
-function trailStats(s,tr){var all=LESSONS.filter(function(l){return l.tr===tr;});
+function trailStats(s,tr){var id=trailId(tr);var all=LESSONS.filter(function(l){return trailId(l.tr)===id;});
 var done=all.filter(function(l){return isDone(s,l.p);});
 return{done:done.length,total:all.length,pct:all.length?Math.round(done.length/all.length*100):0};}
 function weeklyXp(s){var cut=Date.now()-7*864e5;return s.xpLog.filter(function(e){return e.at>=cut;}).reduce(function(a,e){return a+e.xp;},0);}
@@ -234,6 +236,15 @@ var CSS=[
 'a:focus-visible,button:focus-visible{outline:3px solid #C9A44C;outline-offset:3px}',
 '.binah-skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#C9A44C;color:#101828;padding:10px 16px;border-radius:99px;font-family:Inter,sans-serif;font-weight:700}',
 '.binah-skip:focus{left:8px}',
+'.binah-search{margin:16px 0;font-family:Inter,sans-serif;text-align:left}',
+'.binah-search label{display:block;font-weight:700;color:#E8CF8F;margin:0 0 8px}',
+'.binah-search input{width:100%;box-sizing:border-box;min-height:52px;border-radius:16px;border:2px solid rgba(201,164,76,.6);background:#101828;color:#F7F4EE;padding:12px 16px;font-size:16px;font-family:Inter,sans-serif}',
+'.binah-search input::placeholder{color:#CFC7B4}',
+'.binah-search-results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}',
+'.binah-search-results li{background:rgba(16,24,40,.94);border:2px solid rgba(201,164,76,.35);border-radius:16px;padding:12px 14px;color:#F7F4EE}',
+'.binah-search-results a{color:#E8CF8F;font-weight:700;text-decoration:none}',
+'.binah-search-results small{display:block;color:#CFC7B4;margin-top:2px}',
+'.binah-search-empty{color:#CFC7B4;margin:10px 2px 0}',
 '@media(max-width:640px){.binah-hud{left:8px;bottom:8px;padding-right:12px}.binah-xpbar{width:60px}.binah-dot{width:66px;height:66px;font-size:21px}.binah-node{width:150px}.binah-node.pos1{margin-right:2%}.binah-node.pos3{margin-left:2%}.binah-bar{padding-bottom:92px}.binah-guide-card{margin:12px}}',
 '@media(prefers-reduced-motion:reduce){.binah-node.current .binah-dot,.binah-start,.binah-guide,.binah-toast .xp,.binah-confetti,.binah-chest.ready .box{animation:none}.binah-xpbar i{transition:none}}'
 ].join('\n');
@@ -319,8 +330,41 @@ el.innerHTML='<div><small>✦ Palavra do dia</small><strong>'+esc(w[0])+'</stron
 +'<a href="'+BASE+'roots/biblioteca/biblioteca.html">Ver glossário</a></div>';
 var btn=el.querySelector('[data-binah-word-say]');
 if(btn)btn.addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(w[0]);u.lang='pt-BR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});});
+initSearch(s,st);
 renderPanels(s,st);
 return st;}
+
+function normText(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function searchBinah(query,s,st){
+var q=normText(query||'').trim();if(q.length<2)return{lessons:[],words:[]};
+var lessons=LESSONS.filter(function(l){return normText(l.t).indexOf(q)>=0||normText(TRAILS[trailId(l.tr)]||'').indexOf(q)>=0;}).slice(0,8).map(function(l){
+var done=isDone(s,l.p),current=!!(st.next&&st.next.p===l.p);
+return{title:l.t,trail:TRAILS[trailId(l.tr)]||'',path:l.p,state:done?'done':current?'current':'locked'};});
+var words=WORDS.filter(function(w){return normText(w[0]).indexOf(q)>=0||normText(w[1]).indexOf(q)>=0;}).slice(0,4)
+.map(function(w){return{term:w[0],meaning:w[1]};});
+return{lessons:lessons,words:words};}
+function initSearch(s,st){
+document.querySelectorAll('[data-binah-search]').forEach(function(host){
+if(host.dataset.binahSearchReady){host._binahState={s:s,st:st};return;}
+host.dataset.binahSearchReady='1';host._binahState={s:s,st:st};host.classList.add('binah-search');
+var uid='binah-search-'+Math.random().toString(36).slice(2,8);
+host.innerHTML='<label for="'+uid+'">Buscar uma fase ou termo</label>'
++'<input id="'+uid+'" type="search" autocomplete="off" placeholder="Ex.: shabat, Torá, Holocausto, mezuzá" aria-describedby="'+uid+'-hint">'
++'<p class="binah-search-empty" id="'+uid+'-hint">Digite pelo menos 2 letras. A busca ignora acentos e respeita as fases bloqueadas.</p>'
++'<div data-binah-search-out aria-live="polite"></div>';
+var input=host.querySelector('input'),out=host.querySelector('[data-binah-search-out]');
+input.addEventListener('input',function(){
+var cur=host._binahState||{s:s,st:st};var r=searchBinah(input.value,cur.s,cur.st);
+if(normText(input.value).trim().length<2){out.innerHTML='';return;}
+if(!r.lessons.length&&!r.words.length){out.innerHTML='<p class="binah-search-empty">Nada encontrado para essa busca. Tente outro termo, como shabat ou Torá.</p>';return;}
+var html='<ul class="binah-search-results">';
+r.lessons.forEach(function(l){
+var status=l.state==='done'?'Concluída ✓':l.state==='current'?'Sua próxima fase ▶':'Bloqueada 🔒 · complete a fase atual';
+var title=l.state==='locked'?'<strong>'+esc(l.title)+'</strong>':'<a href="'+BASE+esc(l.path)+'">'+esc(l.title)+'</a>';
+html+='<li>'+title+'<small>'+esc(l.trail)+' · '+status+'</small></li>';});
+r.words.forEach(function(w){
+html+='<li><a href="'+BASE+'roots/biblioteca/biblioteca.html">'+esc(w.term)+'</a><small>Glossário · '+esc(w.meaning)+'</small></li>';});
+out.innerHTML=html+'</ul>';});});}
 function renderPanels(s,st){var host=document.querySelector('[data-binah-panels]');if(!host)return;
 
 var cal='';for(var ci=13;ci>=0;ci--){var cd=new Date();cd.setDate(cd.getDate()-ci);var ck=dkey(cd);

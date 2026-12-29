@@ -9,7 +9,7 @@
    onboarding e lembretes vivem no localStorage do aparelho. */
 'use strict';
 
-var VERSION = 'binah-pwa-v10';
+var VERSION = 'binah-pwa-v11';
 var STATIC_CACHE = VERSION + '-static';
 var PAGES_CACHE = VERSION + '-pages';
 var FONTS_CACHE = VERSION + '-fonts';
