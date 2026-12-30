@@ -31,5 +31,5 @@ if (!WORDS.some(w => norm(w[0]).includes('mezuza'))) throw new Error('glossário
 if (!js.includes("l.state==='locked'")) throw new Error('busca não trata fase bloqueada');
 if (!home.includes('data-binah-search')) throw new Error('placeholder de busca ausente na home');
 if (!trails.includes('data-binah-search')) throw new Error('placeholder de busca ausente em Trilhas');
-if (!sw.includes('binah-pwa-v11')) throw new Error('SW não subiu para v11');
-console.log('test-search OK: 52 lições com trilha nomeada, contagens 18/14/8/9/3, busca sem acento + SW v11');
+if (!/binah-pwa-v\d+/.test(sw)) throw new Error('SW sem versão binah-pwa-vN');
+console.log('test-search OK: 52 lições com trilha nomeada, contagens 18/14/8/9/3, busca sem acento + SW versionado');

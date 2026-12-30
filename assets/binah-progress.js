@@ -34,6 +34,9 @@ st.textContent=':focus-visible{outline:3px solid #E8CF8F!important;outline-offse
 (document.head||root).appendChild(st);}}
 applyA11y();
 function pad(n){return String(n).padStart(2,'0');}
+/* Embaralhamento justo (Fisher-Yates): sort com Math.random é viesado e
+   favorecia certas posições da resposta certa no quiz. */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function fresh(done){return{done:done||{},bonus:0,hearts:MAX_HEARTS,heartsAt:Date.now(),chests:{},mistakes:[],quiz:{},sound:true,xpLog:[],gems:0,missions:{},srs:{},freezes:0,frozenDays:{},dailyGoal:20,activity:{}};}
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.done){r=Object.assign(fresh(),r);regen(r);return r;}
@@ -448,7 +451,7 @@ form.insertBefore(lab,form.querySelector('button'));});
 form.setAttribute('data-correct',showCorrect?'vf-v':'vf-f');
 form.setAttribute('data-success','✓ Correto! A resposta certa da pergunta é: '+textOf(correctOpt)+'.');}
 var opts=Array.prototype.slice.call(form.querySelectorAll('.option'));
-opts.sort(function(){return Math.random()-.5;});
+shuffle(opts);
 var submitBtn=form.querySelector('button[type="submit"],button');
 opts.forEach(function(o){form.insertBefore(o,submitBtn);});
 var badge=document.createElement('p');badge.className='binah-quiz-mode';
@@ -496,7 +499,7 @@ c.disabled=used>=total;});
 var done=picked.length===words.length;
 hidden.querySelector('input').checked=done&&picked.join(' ')===words.join(' ');
 hiddenNo.querySelector('input').checked=done&&picked.join(' ')!==words.join(' ');};
-words.map(function(w,i){return{w:w,i:i};}).sort(function(){return Math.random()-.5;}).forEach(function(o){
+shuffle(words.map(function(w,i){return{w:w,i:i};})).forEach(function(o){
 var c=document.createElement('button');c.type='button';c.className='binah-chip';c.textContent=o.w;
 c.setAttribute('data-word',o.w);c.setAttribute('aria-label','Adicionar '+o.w);
 c.addEventListener('click',function(){if(picked.length<words.length){picked.push(o.w);sync();}});
@@ -538,7 +541,7 @@ setTimeout(function(){b.classList.remove('wrong');},450);
 hint.textContent='Esse significado não é de '+st.textContent+'. Tente outro.';beep('bad',load().sound);}});
 return b;};
 pickedPairs.forEach(function(pr,i){colL.appendChild(mkBtn(pr[0],'term',i));});
-pickedPairs.map(function(pr,i){return{pr:pr,i:i};}).sort(function(){return Math.random()-.5;})
+shuffle(pickedPairs.map(function(pr,i){return{pr:pr,i:i};}))
 .forEach(function(o){colR.appendChild(mkBtn(o.pr[1],'meaning',o.i));});}
 var result=document.getElementById('quizResult');
 form.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();
